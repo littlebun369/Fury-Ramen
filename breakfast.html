@@ -26,12 +26,23 @@ header p{margin:0;color:var(--soft);font-size:13px}
 @keyframes bm{from{transform:translateX(-6px)}to{transform:translateX(8px)}}
 .dust{opacity:calc(var(--w) * .85);animation:dt var(--d,9s) ease-in-out infinite alternate;transition:opacity 2s}
 @keyframes dt{to{transform:translate(var(--x,10px),var(--y,-14px))}}
-.food{animation:drop .5s cubic-bezier(.3,1.5,.5,1)}
-@keyframes drop{from{opacity:0;transform:translateY(-16px) scale(.5)}}
+
+.food{animation:drop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.6)}}
+
+/* Cutlery & water smoothly appear when served */
+#cutlery{opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+.served #cutlery{opacity:1;transform:translateY(0)}
+
+.ripple{opacity:0;transform-origin:center;transform-box:fill-box}
+.served .ripple{animation:rpl 2.4s ease-out infinite}
+@keyframes rpl{0%{opacity:.55;transform:scale(.7)}100%{opacity:0;transform:scale(1.45)}}
+
 .steam path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;opacity:0}
-.served .steam path{animation:st 2.6s ease-out infinite}.served .steam path:nth-child(2){animation-delay:.8s}.served .steam path:nth-child(3){animation-delay:1.6s}
+.served .steam path{animation:st 2.6s ease-out infinite}
+.served .steam path:nth-child(2){animation-delay:.8s}
+.served .steam path:nth-child(3){animation-delay:1.6s}
 @keyframes st{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-24px)}}
-#foodB{transition:transform 1.3s cubic-bezier(.4,0,.2,1),opacity .4s}
 
 .line{min-height:54px;margin:12px 4px 0;text-align:center;font-size:14px}.line span{display:block}.line .zh{color:var(--soft);font-size:13px}
 .tray{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px}
@@ -44,7 +55,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
 .btn.go{background:#a8645c;color:#fff7f0;border-color:#8d4f48;box-shadow:0 3px 0 #8d4f48}.btn.go .zh{color:#f2ddd6}
 .btn:focus-visible,.ing:focus-visible,.sound:focus-visible{outline:2px solid #92775d;outline-offset:2px}
 .note{max-width:480px;margin:14px auto 30px;padding:0 16px;text-align:center;font-size:11px;color:var(--soft)}.note span{display:block}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.sunglow,.sunc,.beam,.dust{transition:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sunglow,.sunc,.beam,.dust,#cutlery{transition:none}}
 </style>
 </head>
 <body>
@@ -53,7 +64,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
 
 <main class="wrap">
   <div class="room" id="room">
-    <svg viewBox="0 0 400 300" aria-label="A quiet, translucent room at sunrise with two place settings">
+    <svg viewBox="0 0 400 300" aria-label="A quiet room at sunrise with one breakfast plate, cutlery appearing on serve, and a water carafe and glass">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c7d6"/><stop offset=".7" stop-color="#ecd2c4"/><stop offset="1" stop-color="#f3dcc0"/></linearGradient>
         <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcd3c7"/><stop offset="1" stop-color="#cbc2b5"/></linearGradient>
@@ -62,70 +73,143 @@ header p{margin:0;color:var(--soft);font-size:13px}
         <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe6b0" stop-opacity=".05"/></linearGradient>
         <radialGradient id="sg"><stop offset="0" stop-color="#fff0cf" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd9a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
         <linearGradient id="sv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9ea5ab"/><stop offset=".5" stop-color="#eef0f1"/><stop offset="1" stop-color="#9ea5ab"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".45" stop-color="#e8f1f5" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".5"/></linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe4ec" stop-opacity=".75"/><stop offset="1" stop-color="#a8c9d6" stop-opacity=".85"/></linearGradient>
         <clipPath id="win"><rect x="40" y="22" width="80" height="150"/><rect x="160" y="22" width="80" height="150"/><rect x="280" y="22" width="80" height="150"/></clipPath>
       </defs>
+
       <rect width="400" height="300" fill="url(#wall)"/>
       <g clip-path="url(#win)">
         <rect width="400" height="300" fill="url(#sky)"/>
         <circle class="sunglow" cx="200" cy="150" r="120" fill="url(#sg)"/>
         <circle class="sunc" cx="200" cy="146" r="22" fill="#f8dba4"/>
-        <path d="M30 150Q90 128 150 146T260 140T380 150V180H30Z" fill="#c4b09a"/><path d="M30 164Q110 148 190 162T380 160V180H30Z" fill="#b7a28b"/>
+        <path d="M30 150Q90 128 150 146T260 140T380 150V180H30Z" fill="#c4b09a"/>
+        <path d="M30 164Q110 148 190 162T380 160V180H30Z" fill="#b7a28b"/>
       </g>
-      <g fill="rgba(255,255,255,.2)" stroke="#f4efe6" stroke-width="2"><rect x="40" y="22" width="80" height="150"/><rect x="160" y="22" width="80" height="150"/><rect x="280" y="22" width="80" height="150"/></g>
-      <g stroke="#f4efe6" stroke-width="1.2" opacity=".7"><path d="M80 22V172M200 22V172M320 22V172M40 97H120M160 97H240M280 97H360"/></g>
+      <g fill="rgba(255,255,255,.2)" stroke="#f4efe6" stroke-width="2">
+        <rect x="40" y="22" width="80" height="150"/><rect x="160" y="22" width="80" height="150"/><rect x="280" y="22" width="80" height="150"/>
+      </g>
+      <g stroke="#f4efe6" stroke-width="1.2" opacity=".7">
+        <path d="M80 22V172M200 22V172M320 22V172M40 97H120M160 97H240M280 97H360"/>
+      </g>
+
       <rect x="0" y="172" width="400" height="128" fill="url(#flr)"/>
       <g style="mix-blend-mode:screen">
-        <path class="beam" d="M44 172L116 172L196 300L64 300Z" fill="url(#bm)"/><path class="beam" d="M164 172L236 172L316 300L184 300Z" fill="url(#bm)"/><path class="beam" d="M284 172L356 172L436 300L304 300Z" fill="url(#bm)"/>
+        <path class="beam" d="M44 172L116 172L196 300L64 300Z" fill="url(#bm)"/>
+        <path class="beam" d="M164 172L236 172L316 300L184 300Z" fill="url(#bm)"/>
+        <path class="beam" d="M284 172L356 172L436 300L304 300Z" fill="url(#bm)"/>
       </g>
       <g id="dust"></g>
-      <path d="M34 214H366L394 262H6Z" fill="url(#tbl)"/><rect x="6" y="262" width="388" height="9" fill="#bdb2a1"/>
-      <!-- 兩個座位 -->
-      <g id="seats">
-        <g transform="translate(105 238)"><ellipse rx="52" ry="14" fill="#f4f0e9" stroke="#d6cdbf"/><ellipse rx="36" ry="9" fill="#ebe5db"/></g>
-        <g transform="translate(295 238)"><ellipse rx="52" ry="14" fill="#f4f0e9" stroke="#d6cdbf"/><ellipse rx="36" ry="9" fill="#ebe5db"/></g>
-        <g stroke="url(#sv)" stroke-linecap="round" fill="none" stroke-width="2.2">
-          <path d="M40 226V252M36 226V234M44 226V234M40 226V234"/><path d="M170 224V252" /><path d="M170 224q5 6 0 14"/><path d="M178 230q2 6 0 20"/>
-          <path d="M230 226V252M226 226V234M234 226V234M230 226V234"/><path d="M360 224V252"/><path d="M360 224q5 6 0 14"/><path d="M368 230q2 6 0 20"/>
-        </g>
-        <g fill="url(#sv)"><ellipse cx="178" cy="226" rx="2.6" ry="4"/><ellipse cx="368" cy="226" rx="2.6" ry="4"/></g>
+
+      <path d="M34 214H366L394 262H6Z" fill="url(#tbl)"/>
+      <rect x="6" y="262" width="388" height="9" fill="#bdb2a1"/>
+
+      <!-- 單一餐碟（置中） -->
+      <g id="plate" transform="translate(185 240)">
+        <ellipse rx="60" ry="16" fill="#f4f0e9" stroke="#d6cdbf"/>
+        <ellipse rx="42" ry="10.5" fill="#ebe5db"/>
       </g>
-      <g id="foodA" transform="translate(105 238)"></g>
-      <g id="foodB" style="transform:translate(105px,238px)" opacity="0"></g>
-      <g class="steam"><g transform="translate(105 222)"><path d="M-10 0q-5-8 0-16M0 0q-5-8 0-16M10 0q-5-8 0-16"/></g><g transform="translate(295 222)"><path d="M-10 0q-5-8 0-16M0 0q-5-8 0-16M10 0q-5-8 0-16"/></g></g>
-      <g fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.5)"><rect x="-1" y="0" width="22" height="300"/><rect x="379" y="0" width="22" height="300"/></g>
+
+      <!-- 上菜時出現嘅餐具 -->
+      <g id="cutlery">
+        <!-- 左邊：叉 -->
+        <g stroke="url(#sv)" stroke-linecap="round" fill="none" stroke-width="2.2">
+          <path d="M110 227V254"/>
+          <path d="M106 227V235M110 227V235M114 227V235"/>
+          <path d="M106 235Q110 238 114 235"/>
+        </g>
+        <!-- 右邊：匙羹與刀 -->
+        <g stroke="url(#sv)" stroke-linecap="round" fill="none" stroke-width="2.2">
+          <path d="M254 227V254"/>
+          <path d="M264 232V254"/>
+        </g>
+        <g fill="url(#sv)">
+          <ellipse cx="254" cy="229" rx="3.2" ry="4.6"/>
+          <path d="M263 226Q267 232 265 240H263Z"/>
+        </g>
+      </g>
+
+      <!-- 食物層（直接放喺單一餐碟上） -->
+      <g id="foodLayer" transform="translate(185 240)"></g>
+
+      <!-- 熱氣 -->
+      <g class="steam">
+        <g transform="translate(185 224)">
+          <path d="M-11 0q-5-8 0-16M0 0q-5-8 0-16M11 0q-5-8 0-16"/>
+        </g>
+      </g>
+
+      <!-- 右側：水瓶（Decanter / Carafe）與水杯 -->
+      <g id="waterSet">
+        <!-- 水瓶底座陰影 -->
+        <ellipse cx="315" cy="245" rx="16" ry="4.5" fill="#c7bcab" opacity=".7"/>
+        <!-- 水瓶內水體 -->
+        <path d="M302 228Q315 225 328 228Q331 236 327 242Q315 246 303 242Q299 236 302 228Z" fill="url(#water)"/>
+        <ellipse class="ripple" cx="315" cy="228" rx="11" ry="2.4" fill="none" stroke="#ffffff" stroke-width="1"/>
+        <!-- 水瓶玻璃輪廓（窄頸、圓潤瓶身、微微外撇瓶口） -->
+        <path d="M310 198H320L318.5 202V213Q331 222 330 236Q329 245 315 245Q301 245 300 236Q299 222 311.5 213V202Z"
+              fill="url(#glass)" stroke="#c7d1d6" stroke-width="1.3" stroke-linejoin="round"/>
+        <ellipse cx="315" cy="198" rx="5.5" ry="1.6" fill="none" stroke="#dce5e8" stroke-width="1.1"/>
+        <!-- 玻璃高光 -->
+        <path d="M305 224Q303 232 305 239" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".65"/>
+
+        <!-- 水杯陰影 -->
+        <ellipse cx="347" cy="247" rx="9" ry="2.8" fill="#c7bcab" opacity=".7"/>
+        <!-- 水杯內水體 -->
+        <path d="M341 235H353L351.5 245.5Q347 247.5 342.5 245.5Z" fill="url(#water)"/>
+        <ellipse class="ripple" cx="347" cy="235" rx="5.5" ry="1.4" fill="none" stroke="#ffffff" stroke-width=".9"/>
+        <!-- 水杯玻璃輪廓 -->
+        <path d="M340 227H354L352.2 246Q347 248.2 341.8 246Z"
+              fill="url(#glass)" stroke="#c7d1d6" stroke-width="1.2" stroke-linejoin="round"/>
+        <ellipse cx="347" cy="227" rx="7" ry="1.8" fill="none" stroke="#dce5e8" stroke-width="1.1"/>
+      </g>
+
+      <g fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.5)">
+        <rect x="-1" y="0" width="22" height="300"/><rect x="379" y="0" width="22" height="300"/>
+      </g>
     </svg>
   </div>
 
   <p class="line" id="line" role="status" aria-live="polite"></p>
   <div class="tray" id="tray"></div>
-  <div class="row"><button class="btn go" type="button" id="serve" disabled>Serve breakfast <span class="zh">上菜</span></button><button class="btn" type="button" id="again" hidden>Another breakfast <span class="zh">再來一餐</span></button></div>
+  <div class="row">
+    <button class="btn go" type="button" id="serve" disabled>Serve breakfast <span class="zh">上菜</span></button>
+    <button class="btn" type="button" id="again" hidden>Another breakfast <span class="zh">再來一餐</span></button>
+  </div>
 </main>
-
 
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var NS = "http://www.w3.org/2000/svg";
 
-  /* ===== 食物（每款畫喺 -12..12 嘅小格仔入面） ===== */
   var FOODS = [
     { id: "egg", en: "Egg", zh: "雞蛋", svg: '<ellipse rx="10.5" ry="6.5" fill="#fffdf8" stroke="#e6dccb"/><circle cx="1" cy="-.5" r="3.7" fill="#e8bf5c"/>' },
-    { id: "fruit", en: "Fruit", zh: "生果", svg: '<circle r="6.5" fill="#e8b06a" stroke="#d99a52"/><path d="M0-6V6M-6 0H6M-4.2-4.2L4.2 4.2M4.2-4.2L-4.2 4.2" stroke="#f3d3a0" stroke-width=".8"/><circle cx="8.500" cy="3" r="3" fill="#c96f6f"/><circle cx="-8.500" cy="3.500" r="2.600" fill="#9aa6bf"/>' },
+    { id: "fruit", en: "Fruit", zh: "生果", svg: '<circle r="6.5" fill="#e8b06a" stroke="#d99a52"/><path d="M0-6V6M-6 0H6M-4.2-4.2L4.2 4.2M4.2-4.2L-4.2 4.2" stroke="#f3d3a0" stroke-width=".8"/><circle cx="8.5" cy="3" r="3" fill="#c96f6f"/><circle cx="-8.5" cy="3.5" r="2.6" fill="#9aa6bf"/>' },
     { id: "bread", en: "Bread", zh: "麵包", svg: '<path d="M-8 6V-2Q-10-8-4-7Q0-10 4-7Q10-8 8-2V6Z" fill="#e0b37a" stroke="#c99a5f"/><path d="M-5 4V-1Q0-4 5-1V4Z" fill="#f0d3a6"/>' },
-    { id: "bacon", en: "Bacon", zh: "煙肉", svg: '<path d="M-10-3q4-4 7 0t7 0t7 0M-10 3q4-4 7 0t7 0t7 0" stroke="#c98a7a" stroke-width="3.600" fill="none" stroke-linecap="round"/><path d="M-10-3q4-4 7 0t7 0t7 0" stroke="#e6bfb0" stroke-width="1" fill="none"/>' },
-    { id: "pudding", en: "Black pudding", zh: "黑布甸", svg: '<circle cx="-5.500" r="5.200" fill="#4a3a36"/><circle cx="5.500" r="5.200" fill="#4a3a36"/><g fill="#9a8a82"><circle cx="-7" cy="-1.500" r=".8"/><circle cx="-4" cy="1.500" r=".8"/><circle cx="4" cy="-1" r=".8"/><circle cx="7" cy="1.800" r=".8"/></g>' },
-    { id: "pancake", en: "Pancake", zh: "班戟", svg: '<ellipse cy="3" rx="10" ry="3.500" fill="#d7b27c"/><ellipse rx="10" ry="3.500" fill="#e3c291"/><ellipse cy="-3" rx="10" ry="3.500" fill="#ecd0a2"/><rect x="-2.500" y="-6.500" width="5" height="2.500" rx=".8" fill="#f3e08a"/><path d="M4-3q3 1 2 5" stroke="#b9803f" stroke-width="1.500" fill="none" stroke-linecap="round"/>' }
+    { id: "bacon", en: "Bacon", zh: "煙肉", svg: '<path d="M-10-3q4-4 7 0t7 0t7 0M-10 3q4-4 7 0t7 0t7 0" stroke="#c98a7a" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M-10-3q4-4 7 0t7 0t7 0" stroke="#e6bfb0" stroke-width="1" fill="none"/>' },
+    { id: "pudding", en: "Black pudding", zh: "黑布甸", svg: '<circle cx="-5.5" r="5.2" fill="#4a3a36"/><circle cx="5.5" r="5.2" fill="#4a3a36"/><g fill="#9a8a82"><circle cx="-7" cy="-1.5" r=".8"/><circle cx="-4" cy="1.5" r=".8"/><circle cx="4" cy="-1" r=".8"/><circle cx="7" cy="1.8" r=".8"/></g>' },
+    { id: "pancake", en: "Pancake", zh: "班戟", svg: '<ellipse cy="3" rx="10" ry="3.5" fill="#d7b27c"/><ellipse rx="10" ry="3.5" fill="#e3c291"/><ellipse cy="-3" rx="10" ry="3.5" fill="#ecd0a2"/><rect x="-2.5" y="-6.5" width="5" height="2.5" rx=".8" fill="#f3e08a"/><path d="M4-3q3 1 2 5" stroke="#b9803f" stroke-width="1.5" fill="none" stroke-linecap="round"/>' }
   ];
-  var SLOTS = [[-32, 0], [-11, -5], [11, -5], [32, 0], [-17, 5], [17, 5]];
-  var MAX = SLOTS.length, picks = [], served = false;
+  var SLOTS = [[-30, 0], [-10, -4.5], [10, -4.5], [30, 0], [-15, 4.5], [15, 4.5]];
+  var MAX = SLOTS.length, picks = [], served = false, againTimer = null;
 
-  var tray = $("tray"), room = $("room"), line = $("line"), serveBtn = $("serve"), againBtn = $("again");
-  var foodA = $("foodA"), foodB = $("foodB");
-  function say(en, zh) { line.innerHTML = "<span></span><span class='zh'></span>"; line.children[0].textContent = en; line.children[1].textContent = zh; }
+  var tray = $("tray"), room = $("room"), line = $("line"), serveBtn = $("serve"), againBtn = $("again"), foodLayer = $("foodLayer");
+
+  function say(en, zh) {
+    line.innerHTML = "<span></span><span class='zh'></span>";
+    line.children[0].textContent = en;
+    line.children[1].textContent = zh;
+  }
   function warm(v) { room.style.setProperty("--w", v); }
+  function setTrayDisabled(state) {
+    [].forEach.call(tray.children, function (btn) { btn.disabled = state; });
+  }
 
   FOODS.forEach(function (f) {
-    var b = document.createElement("button"); b.type = "button"; b.className = "ing";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "ing";
     b.innerHTML = '<svg viewBox="-14 -12 28 24" aria-hidden="true">' + f.svg + "</svg><span>" + f.en + '</span><span class="zh">' + f.zh + "</span>";
     b.addEventListener("click", function () { add(f); });
     tray.appendChild(b);
@@ -134,48 +218,73 @@ header p{margin:0;color:var(--soft);font-size:13px}
   function add(f) {
     if (served || picks.length >= MAX) return;
     var s = SLOTS[picks.length];
-    var g = document.createElementNS(NS, "g"); g.setAttribute("transform", "translate(" + s[0] + " " + s[1] + ") rotate(" + Math.round(Math.random() * 24 - 12) + ")");
+    var rot = Math.round(Math.random() * 20 - 10);
+    var g = document.createElementNS(NS, "g");
+    g.setAttribute("transform", "translate(" + s[0] + " " + s[1] + ") rotate(" + rot + ")");
     g.innerHTML = '<g class="food">' + f.svg + "</g>";
-    foodA.appendChild(g); picks.push(f.id);
-    warm(Math.min(0.55, picks.length / MAX * 0.55)); chime(picks.length);
+    foodLayer.appendChild(g);
+    picks.push(f.id);
+
+    warm(Math.min(0.55, (picks.length / MAX) * 0.55));
+    chime(picks.length);
     serveBtn.disabled = false;
-    if (picks.length >= MAX) { [].forEach.call(tray.children, function (x) { x.disabled = true; }); say("The plate is full. Ready to serve.", "碟滿喇，可以上菜。"); }
-    else say("On the plate: " + picks.length + " / " + MAX + ".", "碟上有 " + picks.length + " / " + MAX + " 樣。");
+
+    if (picks.length >= MAX) {
+      setTrayDisabled(true);
+      say("The plate is full. Ready to serve.", "碟滿喇，可以上菜。");
+    } else {
+      say("On the plate: " + picks.length + " / " + MAX + ".", "碟上有 " + picks.length + " / " + MAX + " 樣。");
+    }
   }
 
   function serve() {
     if (served || !picks.length) return;
-    served = true; serveBtn.disabled = true;
-    [].forEach.call(tray.children, function (x) { x.disabled = true; });
-    foodB.innerHTML = foodA.innerHTML; foodB.setAttribute("opacity", "1");
-    foodB.style.transform = "translate(105px,238px)";
-    requestAnimationFrame(function () { requestAnimationFrame(function () { foodB.style.transform = "translate(295px,238px)"; }); });
-    room.classList.add("served"); warm(1);
-    clink(); setTimeout(clink, 1100);
-    say("Breakfast is served. Take your time.", "早餐上桌喇，慢慢食。");
-    setTimeout(function () { againBtn.hidden = false; }, 1600);
+    served = true;
+    serveBtn.disabled = true;
+    setTrayDisabled(true);
+    room.classList.add("served");
+    warm(1);
+    clink();
+    say("Cutlery and breakfast are ready. Take your time.", "餐具同早餐準備好喇，慢慢食。");
+    clearTimeout(againTimer);
+    againTimer = setTimeout(function () { againBtn.hidden = false; }, 900);
   }
 
   function reset() {
-    picks = []; served = false; foodA.innerHTML = ""; foodB.innerHTML = ""; foodB.setAttribute("opacity", "0");
-    room.classList.remove("served"); warm(0); againBtn.hidden = true; serveBtn.disabled = true;
-    [].forEach.call(tray.children, function (x) { x.disabled = false; });
+    clearTimeout(againTimer);
+    picks = [];
+    served = false;
+    foodLayer.innerHTML = "";
+    room.classList.remove("served");
+    warm(0);
+    againBtn.hidden = true;
+    serveBtn.disabled = true;
+    setTrayDisabled(false);
     say("Choose what goes on the plate. Up to six.", "揀啲嘢放上碟，最多六樣。");
   }
-  serveBtn.addEventListener("click", serve); againBtn.addEventListener("click", reset);
+
+  serveBtn.addEventListener("click", serve);
+  againBtn.addEventListener("click", reset);
 
   /* 光塵 */
   var dust = $("dust");
   for (var i = 0; i < 16; i++) {
-    var c = document.createElementNS(NS, "circle"); c.setAttribute("class", "dust");
-    c.setAttribute("cx", (50 + Math.random() * 300).toFixed(0)); c.setAttribute("cy", (180 + Math.random() * 90).toFixed(0)); c.setAttribute("r", (0.7 + Math.random() * 1).toFixed(1)); c.setAttribute("fill", "#fff6dc");
-    c.style.setProperty("--d", (7 + Math.random() * 7).toFixed(1) + "s"); c.style.setProperty("--x", Math.round(Math.random() * 24 - 12) + "px"); c.style.setProperty("--y", Math.round(-8 - Math.random() * 22) + "px");
+    var c = document.createElementNS(NS, "circle");
+    c.setAttribute("class", "dust");
+    c.setAttribute("cx", (50 + Math.random() * 300).toFixed(0));
+    c.setAttribute("cy", (180 + Math.random() * 90).toFixed(0));
+    c.setAttribute("r", (0.7 + Math.random() * 1).toFixed(1));
+    c.setAttribute("fill", "#fff6dc");
+    c.style.setProperty("--d", (7 + Math.random() * 7).toFixed(1) + "s");
+    c.style.setProperty("--x", Math.round(Math.random() * 24 - 12) + "px");
+    c.style.setProperty("--y", Math.round(-8 - Math.random() * 22) + "px");
     dust.appendChild(c);
   }
 
   /* ===== 聲音：幼細嘅碰碟聲 + 弓擦顫音琴 / 水琴風格嘅氛圍音樂 ===== */
   var ctx = null, soundOn = false, unlocked = false, master = null, verb = null, timers = [], bgm = new Audio("breakfast-music.mp3"), usingFile = false;
   bgm.loop = true; bgm.volume = 0.7;
+
   function silentWav() {
     var n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
     function w(o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }
@@ -192,15 +301,26 @@ header p{margin:0;color:var(--soft);font-size:13px}
       ctx = new AC();
       var u = ctx.createBufferSource(); u.buffer = ctx.createBuffer(1, 1, 22050); u.connect(ctx.destination); u.start(0);
     }
-    if (ctx.state === "suspended") ctx.resume(); return ctx;
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
   }
   function tone(t, f, dur, gain, type, dest) {
-    var o = ctx.createOscillator(), g = ctx.createGain(); o.type = type || "sine"; o.frequency.setValueAtTime(f, t);
+    if (!ctx) return;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(dest || ctx.destination); o.start(t); o.stop(t + dur + 0.05);
   }
   function chime(n) { if (!soundOn || !ctx) return; var t = ctx.currentTime, f = 1500 + n * 130; tone(t, f, 0.5, 0.05); tone(t, f * 2.7, 0.25, 0.015); }
-  function clink() { if (!soundOn || !ctx) return; var t = ctx.currentTime; [0, 0.09, 0.2].forEach(function (d, i) { var f = 3400 + i * 700 + Math.random() * 300; tone(t + d, f, 0.35, 0.05); tone(t + d, f * 1.5, 0.2, 0.02); }); }
+  function clink() {
+    if (!soundOn || !ctx) return;
+    var t = ctx.currentTime;
+    [0, 0.09].forEach(function (d, i) {
+      var f = 3400 + i * 700 + Math.random() * 250;
+      tone(t + d, f, 0.35, 0.05);
+      tone(t + d, f * 1.5, 0.2, 0.02);
+    });
+  }
 
   function reverb() {
     if (verb) return verb;
@@ -208,8 +328,9 @@ header p{margin:0;color:var(--soft);font-size:13px}
     for (var c = 0; c < 2; c++) { var d = buf.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4); }
     verb = ctx.createConvolver(); verb.buffer = buf; return verb;
   }
-  var SCALE = [146.8, 174.6, 196, 220, 261.6, 293.7, 349.2, 392];   /* D 小調式，空曠嘅感覺 */
-  function bowed() {   /* 弓擦顫音琴：慢慢浮起、輕輕顫動 */
+  var SCALE = [146.8, 174.6, 196, 220, 261.6, 293.7, 349.2, 392];
+  function bowed() {
+    if (!ctx || !master) return;
     var t = ctx.currentTime, f = SCALE[Math.floor(Math.random() * SCALE.length)], dur = 6.5;
     [[1, 0.05, "sine"], [2, 0.014, "triangle"], [3.01, 0.006, "sine"]].forEach(function (p) {
       var o = ctx.createOscillator(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
@@ -219,7 +340,8 @@ header p{margin:0;color:var(--soft);font-size:13px}
       o.connect(g); g.connect(master); o.start(t); lfo.start(t); o.stop(t + dur + 0.1); lfo.stop(t + dur + 0.1);
     });
   }
-  function waterphone() {   /* 水琴風格：不和諧金屬泛音、慢慢滑音 */
+  function waterphone() {
+    if (!ctx || !master) return;
     var t = ctx.currentTime, base = 380 + Math.random() * 420, dir = Math.random() < 0.5 ? 1.18 : 0.84;
     [1, 2.76, 5.4, 8.93].forEach(function (r, i) {
       var o = ctx.createOscillator(), g = ctx.createGain(), vib = ctx.createOscillator(), vg = ctx.createGain();
@@ -231,9 +353,10 @@ header p{margin:0;color:var(--soft);font-size:13px}
     });
   }
   function startSynth() {
+    if (!ctx) return;
     master = ctx.createGain(); master.gain.setValueAtTime(0.0001, ctx.currentTime); master.gain.linearRampToValueAtTime(1, ctx.currentTime + 2);
     var wet = ctx.createGain(); wet.gain.value = 0.9; master.connect(ctx.destination); master.connect(reverb()); verb.connect(wet); wet.connect(ctx.destination);
-    var d1 = ctx.createOscillator(), d2 = ctx.createOscillator(), dg = ctx.createGain();   /* 低沉嘅持續音 */
+    var d1 = ctx.createOscillator(), d2 = ctx.createOscillator(), dg = ctx.createGain();
     d1.frequency.value = 73.4; d2.frequency.value = 110.2; dg.gain.value = 0.035; d1.connect(dg); d2.connect(dg); dg.connect(master); d1.start(); d2.start();
     master._drones = [d1, d2];
     bowed(); timers.push(setInterval(bowed, 4800));
@@ -241,8 +364,13 @@ header p{margin:0;color:var(--soft);font-size:13px}
   }
   function stopSynth() {
     timers.forEach(function (x) { clearTimeout(x); clearInterval(x); }); timers = [];
-    if (master) { var m = master; m.gain.cancelScheduledValues(ctx.currentTime); m.gain.setValueAtTime(m.gain.value, ctx.currentTime); m.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 1);
-      setTimeout(function () { try { m._drones.forEach(function (o) { o.stop(); }); m.disconnect(); } catch (e) {} }, 1200); master = null; }
+    if (master && ctx) {
+      var m = master; master = null;
+      m.gain.cancelScheduledValues(ctx.currentTime);
+      m.gain.setValueAtTime(m.gain.value, ctx.currentTime);
+      m.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 1);
+      setTimeout(function () { try { m._drones.forEach(function (o) { o.stop(); }); m.disconnect(); } catch (e) {} }, 1200);
+    }
   }
   function startMusic() {
     var p; try { p = bgm.play(); } catch (e) { p = null; }
@@ -250,7 +378,10 @@ header p{margin:0;color:var(--soft);font-size:13px}
     else if (soundOn && !master) startSynth();
   }
   $("sound").addEventListener("click", function () {
-    soundOn = !soundOn; this.textContent = soundOn ? "Sound On" : "Sound Off"; this.classList.toggle("on", soundOn); this.setAttribute("aria-pressed", String(soundOn));
+    soundOn = !soundOn;
+    this.textContent = soundOn ? "Sound On" : "Sound Off";
+    this.classList.toggle("on", soundOn);
+    this.setAttribute("aria-pressed", String(soundOn));
     if (soundOn) { ac(); startMusic(); } else { stopSynth(); try { bgm.pause(); } catch (e) {} usingFile = false; }
   });
 
