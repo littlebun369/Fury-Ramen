@@ -30,9 +30,9 @@ header p{margin:0;color:var(--soft);font-size:13px}
 .food{animation:drop .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.6)}}
 
-/* Cutlery & water smoothly appear when served */
-#cutlery{opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
-.served #cutlery{opacity:1;transform:translateY(0)}
+/* Simple fork appearing cleanly when served */
+#fork{opacity:0;transform:translateY(6px);transition:opacity .65s ease,transform .65s ease;pointer-events:none}
+.served #fork{opacity:1;transform:translateY(0)}
 
 .ripple{opacity:0;transform-origin:center;transform-box:fill-box}
 .served .ripple{animation:rpl 2.4s ease-out infinite}
@@ -55,7 +55,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
 .btn.go{background:#a8645c;color:#fff7f0;border-color:#8d4f48;box-shadow:0 3px 0 #8d4f48}.btn.go .zh{color:#f2ddd6}
 .btn:focus-visible,.ing:focus-visible,.sound:focus-visible{outline:2px solid #92775d;outline-offset:2px}
 .note{max-width:480px;margin:14px auto 30px;padding:0 16px;text-align:center;font-size:11px;color:var(--soft)}.note span{display:block}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.sunglow,.sunc,.beam,.dust,#cutlery{transition:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sunglow,.sunc,.beam,.dust,#fork{transition:none}}
 </style>
 </head>
 <body>
@@ -64,7 +64,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
 
 <main class="wrap">
   <div class="room" id="room">
-    <svg viewBox="0 0 400 300" aria-label="A quiet room at sunrise with one breakfast plate, cutlery appearing on serve, and a water carafe and glass">
+    <svg viewBox="0 0 400 300" aria-label="A quiet room at sunrise with one breakfast plate, a fork appearing on serve, and a water carafe and glass">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c7d6"/><stop offset=".7" stop-color="#ecd2c4"/><stop offset="1" stop-color="#f3dcc0"/></linearGradient>
         <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcd3c7"/><stop offset="1" stop-color="#cbc2b5"/></linearGradient>
@@ -110,23 +110,11 @@ header p{margin:0;color:var(--soft);font-size:13px}
         <ellipse rx="42" ry="10.5" fill="#ebe5db"/>
       </g>
 
-      <!-- 上菜時出現嘅餐具 -->
-      <g id="cutlery">
-        <!-- 左邊：叉 -->
-        <g stroke="url(#sv)" stroke-linecap="round" fill="none" stroke-width="2.2">
-          <path d="M110 227V254"/>
-          <path d="M106 227V235M110 227V235M114 227V235"/>
-          <path d="M106 235Q110 238 114 235"/>
-        </g>
-        <!-- 右邊：匙羹與刀 -->
-        <g stroke="url(#sv)" stroke-linecap="round" fill="none" stroke-width="2.2">
-          <path d="M254 227V254"/>
-          <path d="M264 232V254"/>
-        </g>
-        <g fill="url(#sv)">
-          <ellipse cx="254" cy="229" rx="3.2" ry="4.6"/>
-          <path d="M263 226Q267 232 265 240H263Z"/>
-        </g>
+      <!-- 上菜時出現嘅叉子 -->
+      <g id="fork" transform="translate(106 226)">
+        <path d="M4 2V11M8 2V11M12 2V11" stroke="url(#sv)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M4 11Q8 15 12 11" stroke="url(#sv)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M8 13.5V28" stroke="url(#sv)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
       </g>
 
       <!-- 食物層（直接放喺單一餐碟上） -->
@@ -141,24 +129,17 @@ header p{margin:0;color:var(--soft);font-size:13px}
 
       <!-- 右側：水瓶（Decanter / Carafe）與水杯 -->
       <g id="waterSet">
-        <!-- 水瓶底座陰影 -->
         <ellipse cx="315" cy="245" rx="16" ry="4.5" fill="#c7bcab" opacity=".7"/>
-        <!-- 水瓶內水體 -->
         <path d="M302 228Q315 225 328 228Q331 236 327 242Q315 246 303 242Q299 236 302 228Z" fill="url(#water)"/>
         <ellipse class="ripple" cx="315" cy="228" rx="11" ry="2.4" fill="none" stroke="#ffffff" stroke-width="1"/>
-        <!-- 水瓶玻璃輪廓（窄頸、圓潤瓶身、微微外撇瓶口） -->
         <path d="M310 198H320L318.5 202V213Q331 222 330 236Q329 245 315 245Q301 245 300 236Q299 222 311.5 213V202Z"
               fill="url(#glass)" stroke="#c7d1d6" stroke-width="1.3" stroke-linejoin="round"/>
         <ellipse cx="315" cy="198" rx="5.5" ry="1.6" fill="none" stroke="#dce5e8" stroke-width="1.1"/>
-        <!-- 玻璃高光 -->
         <path d="M305 224Q303 232 305 239" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".65"/>
 
-        <!-- 水杯陰影 -->
         <ellipse cx="347" cy="247" rx="9" ry="2.8" fill="#c7bcab" opacity=".7"/>
-        <!-- 水杯內水體 -->
         <path d="M341 235H353L351.5 245.5Q347 247.5 342.5 245.5Z" fill="url(#water)"/>
         <ellipse class="ripple" cx="347" cy="235" rx="5.5" ry="1.4" fill="none" stroke="#ffffff" stroke-width=".9"/>
-        <!-- 水杯玻璃輪廓 -->
         <path d="M340 227H354L352.2 246Q347 248.2 341.8 246Z"
               fill="url(#glass)" stroke="#c7d1d6" stroke-width="1.2" stroke-linejoin="round"/>
         <ellipse cx="347" cy="227" rx="7" ry="1.8" fill="none" stroke="#dce5e8" stroke-width="1.1"/>
@@ -245,7 +226,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
     room.classList.add("served");
     warm(1);
     clink();
-    say("Cutlery and breakfast are ready. Take your time.", "餐具同早餐準備好喇，慢慢食。");
+    say("Your fork and breakfast are ready. Take your time.", "叉子同早餐準備好喇，慢慢食。");
     clearTimeout(againTimer);
     againTimer = setTimeout(function () { againBtn.hidden = false; }, 900);
   }
