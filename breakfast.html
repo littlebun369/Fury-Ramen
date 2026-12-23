@@ -30,6 +30,10 @@ header p{margin:0;color:var(--soft);font-size:13px}
 .food{animation:drop .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.6)}}
 
+/* Simple fork appearing cleanly when served */
+#fork{opacity:0;transform:translateY(6px);transition:opacity .65s ease,transform .65s ease;pointer-events:none}
+.served #fork{opacity:1;transform:translateY(0)}
+
 .ripple{opacity:0;transform-origin:center;transform-box:fill-box}
 .served .ripple{animation:rpl 2.4s ease-out infinite}
 @keyframes rpl{0%{opacity:.55;transform:scale(.7)}100%{opacity:0;transform:scale(1.45)}}
@@ -51,7 +55,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
 .btn.go{background:#a8645c;color:#fff7f0;border-color:#8d4f48;box-shadow:0 3px 0 #8d4f48}.btn.go .zh{color:#f2ddd6}
 .btn:focus-visible,.ing:focus-visible,.sound:focus-visible{outline:2px solid #92775d;outline-offset:2px}
 .note{max-width:480px;margin:14px auto 30px;padding:0 16px;text-align:center;font-size:11px;color:var(--soft)}.note span{display:block}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.sunglow,.sunc,.beam,.dust{transition:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sunglow,.sunc,.beam,.dust,#fork{transition:none}}
 </style>
 </head>
 <body>
@@ -60,7 +64,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
 
 <main class="wrap">
   <div class="room" id="room">
-    <svg viewBox="0 0 400 300" aria-label="A quiet room at sunrise with one breakfast plate and a water carafe and glass">
+    <svg viewBox="0 0 400 300" aria-label="A quiet room at sunrise with one breakfast plate, a fork appearing on serve, and a water carafe and glass">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c7d6"/><stop offset=".7" stop-color="#ecd2c4"/><stop offset="1" stop-color="#f3dcc0"/></linearGradient>
         <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcd3c7"/><stop offset="1" stop-color="#cbc2b5"/></linearGradient>
@@ -68,6 +72,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
         <linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece6da"/><stop offset="1" stop-color="#d6cdbf"/></linearGradient>
         <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe6b0" stop-opacity=".05"/></linearGradient>
         <radialGradient id="sg"><stop offset="0" stop-color="#fff0cf" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd9a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9ea5ab"/><stop offset=".5" stop-color="#eef0f1"/><stop offset="1" stop-color="#9ea5ab"/></linearGradient>
         <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".45" stop-color="#e8f1f5" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".5"/></linearGradient>
         <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe4ec" stop-opacity=".75"/><stop offset="1" stop-color="#a8c9d6" stop-opacity=".85"/></linearGradient>
         <clipPath id="win"><rect x="40" y="22" width="80" height="150"/><rect x="160" y="22" width="80" height="150"/><rect x="280" y="22" width="80" height="150"/></clipPath>
@@ -103,6 +108,13 @@ header p{margin:0;color:var(--soft);font-size:13px}
       <g id="plate" transform="translate(185 240)">
         <ellipse rx="60" ry="16" fill="#f4f0e9" stroke="#d6cdbf"/>
         <ellipse rx="42" ry="10.5" fill="#ebe5db"/>
+      </g>
+
+      <!-- 上菜時出現嘅叉子 -->
+      <g id="fork" transform="translate(106 226)">
+        <path d="M4 2V11M8 2V11M12 2V11" stroke="url(#sv)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M4 11Q8 15 12 11" stroke="url(#sv)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M8 13.5V28" stroke="url(#sv)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
       </g>
 
       <!-- 食物層（直接放喺單一餐碟上） -->
@@ -148,4 +160,214 @@ header p{margin:0;color:var(--soft);font-size:13px}
 </main>
 
 <script>
-(
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg";
+
+  var FOODS = [
+    { id: "egg", en: "Egg", zh: "雞蛋", svg: '<ellipse rx="10.5" ry="6.5" fill="#fffdf8" stroke="#e6dccb"/><circle cx="1" cy="-.5" r="3.7" fill="#e8bf5c"/>' },
+    { id: "fruit", en: "Fruit", zh: "生果", svg: '<circle r="6.5" fill="#e8b06a" stroke="#d99a52"/><path d="M0-6V6M-6 0H6M-4.2-4.2L4.2 4.2M4.2-4.2L-4.2 4.2" stroke="#f3d3a0" stroke-width=".8"/><circle cx="8.5" cy="3" r="3" fill="#c96f6f"/><circle cx="-8.5" cy="3.5" r="2.6" fill="#9aa6bf"/>' },
+    { id: "bread", en: "Bread", zh: "麵包", svg: '<path d="M-8 6V-2Q-10-8-4-7Q0-10 4-7Q10-8 8-2V6Z" fill="#e0b37a" stroke="#c99a5f"/><path d="M-5 4V-1Q0-4 5-1V4Z" fill="#f0d3a6"/>' },
+    { id: "bacon", en: "Bacon", zh: "煙肉", svg: '<path d="M-10-3q4-4 7 0t7 0t7 0M-10 3q4-4 7 0t7 0t7 0" stroke="#c98a7a" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M-10-3q4-4 7 0t7 0t7 0" stroke="#e6bfb0" stroke-width="1" fill="none"/>' },
+    { id: "pudding", en: "Black pudding", zh: "黑布甸", svg: '<circle cx="-5.5" r="5.2" fill="#4a3a36"/><circle cx="5.5" r="5.2" fill="#4a3a36"/><g fill="#9a8a82"><circle cx="-7" cy="-1.5" r=".8"/><circle cx="-4" cy="1.5" r=".8"/><circle cx="4" cy="-1" r=".8"/><circle cx="7" cy="1.8" r=".8"/></g>' },
+    { id: "pancake", en: "Pancake", zh: "班戟", svg: '<ellipse cy="3" rx="10" ry="3.5" fill="#d7b27c"/><ellipse rx="10" ry="3.5" fill="#e3c291"/><ellipse cy="-3" rx="10" ry="3.5" fill="#ecd0a2"/><rect x="-2.5" y="-6.5" width="5" height="2.5" rx=".8" fill="#f3e08a"/><path d="M4-3q3 1 2 5" stroke="#b9803f" stroke-width="1.5" fill="none" stroke-linecap="round"/>' }
+  ];
+  var SLOTS = [[-30, 0], [-10, -4.5], [10, -4.5], [30, 0], [-15, 4.5], [15, 4.5]];
+  var MAX = SLOTS.length, picks = [], served = false, againTimer = null;
+
+  var tray = $("tray"), room = $("room"), line = $("line"), serveBtn = $("serve"), againBtn = $("again"), foodLayer = $("foodLayer");
+
+  function say(en, zh) {
+    line.innerHTML = "<span></span><span class='zh'></span>";
+    line.children[0].textContent = en;
+    line.children[1].textContent = zh;
+  }
+  function warm(v) { room.style.setProperty("--w", v); }
+  function setTrayDisabled(state) {
+    [].forEach.call(tray.children, function (btn) { btn.disabled = state; });
+  }
+
+  FOODS.forEach(function (f) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "ing";
+    b.innerHTML = '<svg viewBox="-14 -12 28 24" aria-hidden="true">' + f.svg + "</svg><span>" + f.en + '</span><span class="zh">' + f.zh + "</span>";
+    b.addEventListener("click", function () { add(f); });
+    tray.appendChild(b);
+  });
+
+  function add(f) {
+    if (served || picks.length >= MAX) return;
+    var s = SLOTS[picks.length];
+    var rot = Math.round(Math.random() * 20 - 10);
+    var g = document.createElementNS(NS, "g");
+    g.setAttribute("transform", "translate(" + s[0] + " " + s[1] + ") rotate(" + rot + ")");
+    g.innerHTML = '<g class="food">' + f.svg + "</g>";
+    foodLayer.appendChild(g);
+    picks.push(f.id);
+
+    warm(Math.min(0.55, (picks.length / MAX) * 0.55));
+    chime(picks.length);
+    serveBtn.disabled = false;
+
+    if (picks.length >= MAX) {
+      setTrayDisabled(true);
+      say("The plate is full. Ready to serve.", "碟滿喇，可以上菜。");
+    } else {
+      say("On the plate: " + picks.length + " / " + MAX + ".", "碟上有 " + picks.length + " / " + MAX + " 樣。");
+    }
+  }
+
+  function serve() {
+    if (served || !picks.length) return;
+    served = true;
+    serveBtn.disabled = true;
+    setTrayDisabled(true);
+    room.classList.add("served");
+    warm(1);
+    clink();
+    say("Your fork and breakfast are ready. Take your time.", "叉子同早餐準備好喇，慢慢食。");
+    clearTimeout(againTimer);
+    againTimer = setTimeout(function () { againBtn.hidden = false; }, 900);
+  }
+
+  function reset() {
+    clearTimeout(againTimer);
+    picks = [];
+    served = false;
+    foodLayer.innerHTML = "";
+    room.classList.remove("served");
+    warm(0);
+    againBtn.hidden = true;
+    serveBtn.disabled = true;
+    setTrayDisabled(false);
+    say("Choose what goes on the plate. Up to six.", "揀啲嘢放上碟，最多六樣。");
+  }
+
+  serveBtn.addEventListener("click", serve);
+  againBtn.addEventListener("click", reset);
+
+  /* 光塵 */
+  var dust = $("dust");
+  for (var i = 0; i < 16; i++) {
+    var c = document.createElementNS(NS, "circle");
+    c.setAttribute("class", "dust");
+    c.setAttribute("cx", (50 + Math.random() * 300).toFixed(0));
+    c.setAttribute("cy", (180 + Math.random() * 90).toFixed(0));
+    c.setAttribute("r", (0.7 + Math.random() * 1).toFixed(1));
+    c.setAttribute("fill", "#fff6dc");
+    c.style.setProperty("--d", (7 + Math.random() * 7).toFixed(1) + "s");
+    c.style.setProperty("--x", Math.round(Math.random() * 24 - 12) + "px");
+    c.style.setProperty("--y", Math.round(-8 - Math.random() * 22) + "px");
+    dust.appendChild(c);
+  }
+
+  /* ===== 聲音：幼細嘅碰碟聲 + 弓擦顫音琴 / 水琴風格嘅氛圍音樂 ===== */
+  var ctx = null, soundOn = false, unlocked = false, master = null, verb = null, timers = [], bgm = new Audio("breakfast-music.mp3"), usingFile = false;
+  bgm.loop = true; bgm.volume = 0.7;
+
+  function silentWav() {
+    var n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+    function w(o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }
+    w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true);
+    for (var i = 0; i < n; i++) b[44 + i] = 128;
+    return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+  }
+  function ac() {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    if (!unlocked) { unlocked = true; try { new Audio(silentWav()).play().catch(function () {}); } catch (e) {} }
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      ctx = new AC();
+      var u = ctx.createBufferSource(); u.buffer = ctx.createBuffer(1, 1, 22050); u.connect(ctx.destination); u.start(0);
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  function tone(t, f, dur, gain, type, dest) {
+    if (!ctx) return;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dest || ctx.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function chime(n) { if (!soundOn || !ctx) return; var t = ctx.currentTime, f = 1500 + n * 130; tone(t, f, 0.5, 0.05); tone(t, f * 2.7, 0.25, 0.015); }
+  function clink() {
+    if (!soundOn || !ctx) return;
+    var t = ctx.currentTime;
+    [0, 0.09].forEach(function (d, i) {
+      var f = 3400 + i * 700 + Math.random() * 250;
+      tone(t + d, f, 0.35, 0.05);
+      tone(t + d, f * 1.5, 0.2, 0.02);
+    });
+  }
+
+  function reverb() {
+    if (verb) return verb;
+    var len = ctx.sampleRate * 4, buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (var c = 0; c < 2; c++) { var d = buf.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4); }
+    verb = ctx.createConvolver(); verb.buffer = buf; return verb;
+  }
+  var SCALE = [146.8, 174.6, 196, 220, 261.6, 293.7, 349.2, 392];
+  function bowed() {
+    if (!ctx || !master) return;
+    var t = ctx.currentTime, f = SCALE[Math.floor(Math.random() * SCALE.length)], dur = 6.5;
+    [[1, 0.05, "sine"], [2, 0.014, "triangle"], [3.01, 0.006, "sine"]].forEach(function (p) {
+      var o = ctx.createOscillator(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+      o.type = p[2]; o.frequency.value = f * p[0];
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(p[1], t + 2.4); g.gain.linearRampToValueAtTime(p[1] * 0.7, t + 4); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+      lfo.frequency.value = 4.2; lg.gain.value = p[1] * 0.3; lfo.connect(lg); lg.connect(g.gain);
+      o.connect(g); g.connect(master); o.start(t); lfo.start(t); o.stop(t + dur + 0.1); lfo.stop(t + dur + 0.1);
+    });
+  }
+  function waterphone() {
+    if (!ctx || !master) return;
+    var t = ctx.currentTime, base = 380 + Math.random() * 420, dir = Math.random() < 0.5 ? 1.18 : 0.84;
+    [1, 2.76, 5.4, 8.93].forEach(function (r, i) {
+      var o = ctx.createOscillator(), g = ctx.createGain(), vib = ctx.createOscillator(), vg = ctx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(base * r, t); o.frequency.exponentialRampToValueAtTime(base * r * dir, t + 4.5);
+      vib.frequency.value = 5 + i; vg.gain.value = 3 + i * 2; vib.connect(vg); vg.connect(o.frequency);
+      var v = 0.016 / (1 + i * 0.7);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 1.1); g.gain.linearRampToValueAtTime(0.0001, t + 5.5);
+      o.connect(g); g.connect(master); o.start(t); vib.start(t); o.stop(t + 5.6); vib.stop(t + 5.6);
+    });
+  }
+  function startSynth() {
+    if (!ctx) return;
+    master = ctx.createGain(); master.gain.setValueAtTime(0.0001, ctx.currentTime); master.gain.linearRampToValueAtTime(1, ctx.currentTime + 2);
+    var wet = ctx.createGain(); wet.gain.value = 0.9; master.connect(ctx.destination); master.connect(reverb()); verb.connect(wet); wet.connect(ctx.destination);
+    var d1 = ctx.createOscillator(), d2 = ctx.createOscillator(), dg = ctx.createGain();
+    d1.frequency.value = 73.4; d2.frequency.value = 110.2; dg.gain.value = 0.035; d1.connect(dg); d2.connect(dg); dg.connect(master); d1.start(); d2.start();
+    master._drones = [d1, d2];
+    bowed(); timers.push(setInterval(bowed, 4800));
+    timers.push(setTimeout(function loop() { if (!master) return; waterphone(); timers.push(setTimeout(loop, 9000 + Math.random() * 7000)); }, 3500));
+  }
+  function stopSynth() {
+    timers.forEach(function (x) { clearTimeout(x); clearInterval(x); }); timers = [];
+    if (master && ctx) {
+      var m = master; master = null;
+      m.gain.cancelScheduledValues(ctx.currentTime);
+      m.gain.setValueAtTime(m.gain.value, ctx.currentTime);
+      m.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 1);
+      setTimeout(function () { try { m._drones.forEach(function (o) { o.stop(); }); m.disconnect(); } catch (e) {} }, 1200);
+    }
+  }
+  function startMusic() {
+    var p; try { p = bgm.play(); } catch (e) { p = null; }
+    if (p && p.then) p.then(function () { usingFile = true; }).catch(function () { usingFile = false; if (soundOn && !master) startSynth(); });
+    else if (soundOn && !master) startSynth();
+  }
+  $("sound").addEventListener("click", function () {
+    soundOn = !soundOn;
+    this.textContent = soundOn ? "Sound On" : "Sound Off";
+    this.classList.toggle("on", soundOn);
+    this.setAttribute("aria-pressed", String(soundOn));
+    if (soundOn) { ac(); startMusic(); } else { stopSynth(); try { bgm.pause(); } catch (e) {} usingFile = false; }
+  });
+
+  reset();
+})();
+</script>
+</body>
+</html>
