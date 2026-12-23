@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Quiet Breakfast 靜靜地食個早餐 — Fury Ramen</title>
+<style>
+:root{--cream:#f5f0e7;--brown:#786b5e;--soft:#a19487;--w:0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--brown);font-family:Georgia,"Noto Serif TC",serif;line-height:1.6}
+.zh{font-family:"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:560px;margin:0 auto;padding:16px 16px 0}
+.back,.sound{padding:7px 15px;border:1px solid #d8cbbe;border-radius:20px;background:#f4eee5;color:#76695f;font:inherit;font-size:12px;text-decoration:none;cursor:pointer}
+.sound.on{background:#c5c4de;border-color:#a2a1c2;color:#514f70}
+header{text-align:center;padding:12px 15px 2px}
+h1{margin:4px 0 2px;font-size:30px;font-weight:normal;letter-spacing:2px}
+header p{margin:0;color:var(--soft);font-size:13px}
+.wrap{max-width:520px;margin:12px auto 0;padding:0 14px}
+
+.room{padding:6px;background:#e9dfd0;border:1px solid #ddd2c1;border-radius:30px}
+.room svg{display:block;width:100%;height:auto;border-radius:24px}
+.sunglow{opacity:calc(.35 + var(--w) * .65);transition:opacity 2.5s}
+.sunc{transform:translateY(calc(18px - var(--w) * 30px));transition:transform 3s ease}
+.beam{opacity:calc(.12 + var(--w) * .6);animation:bm 8s ease-in-out infinite alternate;transition:opacity 2.5s}
+.beam:nth-of-type(2){animation-delay:-3s}.beam:nth-of-type(3){animation-delay:-5s}
+@keyframes bm{from{transform:translateX(-6px)}to{transform:translateX(8px)}}
+.dust{opacity:calc(var(--w) * .85);animation:dt var(--d,9s) ease-in-out infinite alternate;transition:opacity 2s}
+@keyframes dt{to{transform:translate(var(--x,10px),var(--y,-14px))}}
+.food{animation:drop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-16px) scale(.5)}}
+.steam path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;opacity:0}
+.served .steam path{animation:st 2.6s ease-out infinite}.served .steam path:nth-child(2){animation-delay:.8s}.served .steam path:nth-child(3){animation-delay:1.6s}
+@keyframes st{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-24px)}}
+#foodB{transition:transform 1.3s cubic-bezier(.4,0,.2,1),opacity .4s}
+
+.line{min-height:54px;margin:12px 4px 0;text-align:center;font-size:14px}.line span{display:block}.line .zh{color:var(--soft);font-size:13px}
+.tray{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px}
+.ing{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px 6px;background:#fffdf8;border:1px solid #dccfb8;border-radius:14px;box-shadow:0 3px 0 #d6c6b1;color:var(--brown);font:inherit;font-size:12px;line-height:1.3;cursor:pointer;transition:transform .12s}
+.ing:active:not(:disabled){transform:translateY(3px);box-shadow:none}.ing:disabled{opacity:.45;cursor:default}
+.ing svg{width:46px;height:38px}.ing .zh{color:var(--soft);font-size:11px}
+.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 0;min-height:48px}
+.btn{padding:10px 24px;background:#fffdf8;color:var(--brown);border:1px solid #c9b79f;border-radius:22px;font:inherit;font-size:14px;box-shadow:0 3px 0 #d6c6b1;cursor:pointer}
+.btn:hover:not(:disabled){background:#f3eadc}.btn:disabled{opacity:.5;cursor:default}.btn .zh{margin-left:4px;color:var(--soft)}
+.btn.go{background:#a8645c;color:#fff7f0;border-color:#8d4f48;box-shadow:0 3px 0 #8d4f48}.btn.go .zh{color:#f2ddd6}
+.btn:focus-visible,.ing:focus-visible,.sound:focus-visible{outline:2px solid #92775d;outline-offset:2px}
+.note{max-width:480px;margin:14px auto 30px;padding:0 16px;text-align:center;font-size:11px;color:var(--soft)}.note span{display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sunglow,.sunc,.beam,.dust{transition:none}}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="index.html">← Fury Ramen <span class="zh">怒火拉麵</span></a><button class="sound" id="sound" type="button" aria-pressed="false">Sound Off</button></div>
+<header><h1>The Quiet Breakfast <span class="zh">靜靜食個早餐</span></h1><p>Sun comes up. Choose what goes on the plate. <span class="zh">日出了，揀啲嘢放上碟。</span></p></header>
+
+<main class="wrap">
+  <div class="room" id="room">
+    <svg viewBox="0 0 400 300" aria-label="A quiet, translucent room at sunrise with two place settings">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c7d6"/><stop offset=".7" stop-color="#ecd2c4"/><stop offset="1" stop-color="#f3dcc0"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcd3c7"/><stop offset="1" stop-color="#cbc2b5"/></linearGradient>
+        <linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3c9b9"/><stop offset="1" stop-color="#bfb3a1"/></linearGradient>
+        <linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece6da"/><stop offset="1" stop-color="#d6cdbf"/></linearGradient>
+        <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe6b0" stop-opacity=".05"/></linearGradient>
+        <radialGradient id="sg"><stop offset="0" stop-color="#fff0cf" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd9a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9ea5ab"/><stop offset=".5" stop-color="#eef0f1"/><stop offset="1" stop-color="#9ea5ab"/></linearGradient>
+        <clipPath id="win"><rect x="40" y="22" width="80" height="150"/><rect x="160" y="22" width="80" height="150"/><rect x="280" y="22" width="80" height="150"/></clipPath>
+      </defs>
+      <rect width="400" height="300" fill="url(#wall)"/>
+      <g clip-path="url(#win)">
+        <rect width="400" height="300" fill="url(#sky)"/>
+        <circle class="sunglow" cx="200" cy="150" r="120" fill="url(#sg)"/>
+        <circle class="sunc" cx="200" cy="146" r="22" fill="#f8dba4"/>
+        <path d="M30 150Q90 128 150 146T260 140T380 150V180H30Z" fill="#c4b09a"/><path d="M30 164Q110 148 190 162T380 160V180H30Z" fill="#b7a28b"/>
+      </g>
+      <g fill="rgba(255,255,255,.2)" stroke="#f4efe6" stroke-width="2"><rect x="40" y="22" width="80" height="150"/><rect x="160" y="22" width="80" height="150"/><rect x="280" y="22" width="80" height="150"/></g>
+      <g stroke="#f4efe6" stroke-width="1.2" opacity=".7"><path d="M80 22V172M200 22V172M320 22V172M40 97H120M160 97H240M280 97H360"/></g>
+      <rect x="0" y="172" width="400" height="128" fill="url(#flr)"/>
+      <g style="mix-blend-mode:screen">
+        <path class="beam" d="M44 172L116 172L196 300L64 300Z" fill="url(#bm)"/><path class="beam" d="M164 172L236 172L316 300L184 300Z" fill="url(#bm)"/><path class="beam" d="M284 172L356 172L436 300L304 300Z" fill="url(#bm)"/>
+      </g>
+      <g id="dust"></g>
+      <path d="M34 214H366L394 262H6Z" fill="url(#tbl)"/><rect x="6" y="262" width="388" height="9" fill="#bdb2a1"/>
+      <!-- 兩個座位 -->
+      <g id="seats">
+        <g transform="translate(105 238)"><ellipse rx="52" ry="14" fill="#f4f0e9" stroke="#d6cdbf"/><ellipse rx="36" ry="9" fill="#ebe5db"/></g>
+        <g transform="translate(295 238)"><ellipse rx="52" ry="14" fill="#f4f0e9" stroke="#d6cdbf"/><ellipse rx="36" ry="9" fill="#ebe5db"/></g>
+        <g stroke="url(#sv)" stroke-linecap="round" fill="none" stroke-width="2.2">
+          <path d="M40 226V252M36 226V234M44 226V234M40 226V234"/><path d="M170 224V252" /><path d="M170 224q5 6 0 14"/><path d="M178 230q2 6 0 20"/>
+          <path d="M230 226V252M226 226V234M234 226V234M230 226V234"/><path d="M360 224V252"/><path d="M360 224q5 6 0 14"/><path d="M368 230q2 6 0 20"/>
+        </g>
+        <g fill="url(#sv)"><ellipse cx="178" cy="226" rx="2.6" ry="4"/><ellipse cx="368" cy="226" rx="2.6" ry="4"/></g>
+      </g>
+      <g id="foodA" transform="translate(105 238)"></g>
+      <g id="foodB" style="transform:translate(105px,238px)" opacity="0"></g>
+      <g class="steam"><g transform="translate(105 222)"><path d="M-10 0q-5-8 0-16M0 0q-5-8 0-16M10 0q-5-8 0-16"/></g><g transform="translate(295 222)"><path d="M-10 0q-5-8 0-16M0 0q-5-8 0-16M10 0q-5-8 0-16"/></g></g>
+      <g fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.5)"><rect x="-1" y="0" width="22" height="300"/><rect x="379" y="0" width="22" height="300"/></g>
+    </svg>
+  </div>
+
+  <p class="line" id="line" role="status" aria-live="polite"></p>
+  <div class="tray" id="tray"></div>
+  <div class="row"><button class="btn go" type="button" id="serve" disabled>Serve breakfast <span class="zh">上菜</span></button><button class="btn" type="button" id="again" hidden>Another breakfast <span class="zh">再來一餐</span></button></div>
+</main>
+<p class="note">All the music is made in your browser. To use a real recording instead, put an mp3 named <b>breakfast-music.mp3</b> next to this page.<span class="zh">音樂係喺你部機即時合成。想用真實錄音，將一個叫 breakfast-music.mp3 嘅檔案放喺呢頁隔籬就得。</span></p>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg";
+
+  /* ===== 食物（每款畫喺 -12..12 嘅小格仔入面） ===== */
+  var FOODS = [
+    { id: "egg", en: "Egg", zh: "雞蛋", svg: '<ellipse rx="10.5" ry="6.5" fill="#fffdf8" stroke="#e6dccb"/><circle cx="1" cy="-.5" r="3.7" fill="#e8bf5c"/>' },
+    { id: "fruit", en: "Fruit", zh: "生果", svg: '<circle r="6.5" fill="#e8b06a" stroke="#d99a52"/><path d="M0-6V6M-6 0H6M-4.2-4.2L4.2 4.2M4.2-4.2L-4.2 4.2" stroke="#f3d3a0" stroke-width=".8"/><circle cx="8.500" cy="3" r="3" fill="#c96f6f"/><circle cx="-8.500" cy="3.500" r="2.600" fill="#9aa6bf"/>' },
+    { id: "bread", en: "Bread", zh: "麵包", svg: '<path d="M-8 6V-2Q-10-8-4-7Q0-10 4-7Q10-8 8-2V6Z" fill="#e0b37a" stroke="#c99a5f"/><path d="M-5 4V-1Q0-4 5-1V4Z" fill="#f0d3a6"/>' },
+    { id: "bacon", en: "Bacon", zh: "煙肉", svg: '<path d="M-10-3q4-4 7 0t7 0t7 0M-10 3q4-4 7 0t7 0t7 0" stroke="#c98a7a" stroke-width="3.600" fill="none" stroke-linecap="round"/><path d="M-10-3q4-4 7 0t7 0t7 0" stroke="#e6bfb0" stroke-width="1" fill="none"/>' },
+    { id: "pudding", en: "Black pudding", zh: "黑布甸", svg: '<circle cx="-5.500" r="5.200" fill="#4a3a36"/><circle cx="5.500" r="5.200" fill="#4a3a36"/><g fill="#9a8a82"><circle cx="-7" cy="-1.500" r=".8"/><circle cx="-4" cy="1.500" r=".8"/><circle cx="4" cy="-1" r=".8"/><circle cx="7" cy="1.800" r=".8"/></g>' },
+    { id: "pancake", en: "Pancake", zh: "班戟", svg: '<ellipse cy="3" rx="10" ry="3.500" fill="#d7b27c"/><ellipse rx="10" ry="3.500" fill="#e3c291"/><ellipse cy="-3" rx="10" ry="3.500" fill="#ecd0a2"/><rect x="-2.500" y="-6.500" width="5" height="2.500" rx=".8" fill="#f3e08a"/><path d="M4-3q3 1 2 5" stroke="#b9803f" stroke-width="1.500" fill="none" stroke-linecap="round"/>' }
+  ];
+  var SLOTS = [[-32, 0], [-11, -5], [11, -5], [32, 0], [-17, 5], [17, 5]];
+  var MAX = SLOTS.length, picks = [], served = false;
+
+  var tray = $("tray"), room = $("room"), line = $("line"), serveBtn = $("serve"), againBtn = $("again");
+  var foodA = $("foodA"), foodB = $("foodB");
+  function say(en, zh) { line.innerHTML = "<span></span><span class='zh'></span>"; line.children[0].textContent = en; line.children[1].textContent = zh; }
+  function warm(v) { room.style.setProperty("--w", v); }
+
+  FOODS.forEach(function (f) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "ing";
+    b.innerHTML = '<svg viewBox="-14 -12 28 24" aria-hidden="true">' + f.svg + "</svg><span>" + f.en + '</span><span class="zh">' + f.zh + "</span>";
+    b.addEventListener("click", function () { add(f); });
+    tray.appendChild(b);
+  });
+
+  function add(f) {
+    if (served || picks.length >= MAX) return;
+    var s = SLOTS[picks.length];
+    var g = document.createElementNS(NS, "g"); g.setAttribute("transform", "translate(" + s[0] + " " + s[1] + ") rotate(" + Math.round(Math.random() * 24 - 12) + ")");
+    g.innerHTML = '<g class="food">' + f.svg + "</g>";
+    foodA.appendChild(g); picks.push(f.id);
+    warm(Math.min(0.55, picks.length / MAX * 0.55)); chime(picks.length);
+    serveBtn.disabled = false;
+    if (picks.length >= MAX) { [].forEach.call(tray.children, function (x) { x.disabled = true; }); say("The plate is full. Ready to serve.", "碟滿喇，可以上菜。"); }
+    else say("On the plate: " + picks.length + " / " + MAX + ".", "碟上有 " + picks.length + " / " + MAX + " 樣。");
+  }
+
+  function serve() {
+    if (served || !picks.length) return;
+    served = true; serveBtn.disabled = true;
+    [].forEach.call(tray.children, function (x) { x.disabled = true; });
+    foodB.innerHTML = foodA.innerHTML; foodB.setAttribute("opacity", "1");
+    foodB.style.transform = "translate(105px,238px)";
+    requestAnimationFrame(function () { requestAnimationFrame(function () { foodB.style.transform = "translate(295px,238px)"; }); });
+    room.classList.add("served"); warm(1);
+    clink(); setTimeout(clink, 1100);
+    say("Breakfast is served. Take your time.", "早餐上桌喇，慢慢食。");
+    setTimeout(function () { againBtn.hidden = false; }, 1600);
+  }
+
+  function reset() {
+    picks = []; served = false; foodA.innerHTML = ""; foodB.innerHTML = ""; foodB.setAttribute("opacity", "0");
+    room.classList.remove("served"); warm(0); againBtn.hidden = true; serveBtn.disabled = true;
+    [].forEach.call(tray.children, function (x) { x.disabled = false; });
+    say("Choose what goes on the plate. Up to six.", "揀啲嘢放上碟，最多六樣。");
+  }
+  serveBtn.addEventListener("click", serve); againBtn.addEventListener("click", reset);
+
+  /* 光塵 */
+  var dust = $("dust");
+  for (var i = 0; i < 16; i++) {
+    var c = document.createElementNS(NS, "circle"); c.setAttribute("class", "dust");
+    c.setAttribute("cx", (50 + Math.random() * 300).toFixed(0)); c.setAttribute("cy", (180 + Math.random() * 90).toFixed(0)); c.setAttribute("r", (0.7 + Math.random() * 1).toFixed(1)); c.setAttribute("fill", "#fff6dc");
+    c.style.setProperty("--d", (7 + Math.random() * 7).toFixed(1) + "s"); c.style.setProperty("--x", Math.round(Math.random() * 24 - 12) + "px"); c.style.setProperty("--y", Math.round(-8 - Math.random() * 22) + "px");
+    dust.appendChild(c);
+  }
+
+  /* ===== 聲音：幼細嘅碰碟聲 + 弓擦顫音琴 / 水琴風格嘅氛圍音樂 ===== */
+  var ctx = null, soundOn = false, unlocked = false, master = null, verb = null, timers = [], bgm = new Audio("breakfast-music.mp3"), usingFile = false;
+  bgm.loop = true; bgm.volume = 0.7;
+  function silentWav() {
+    var n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+    function w(o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }
+    w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true);
+    for (var i = 0; i < n; i++) b[44 + i] = 128;
+    return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+  }
+  function ac() {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    if (!unlocked) { unlocked = true; try { new Audio(silentWav()).play().catch(function () {}); } catch (e) {} }
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      ctx = new AC();
+      var u = ctx.createBufferSource(); u.buffer = ctx.createBuffer(1, 1, 22050); u.connect(ctx.destination); u.start(0);
+    }
+    if (ctx.state === "suspended") ctx.resume(); return ctx;
+  }
+  function tone(t, f, dur, gain, type, dest) {
+    var o = ctx.createOscillator(), g = ctx.createGain(); o.type = type || "sine"; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dest || ctx.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function chime(n) { if (!soundOn || !ctx) return; var t = ctx.currentTime, f = 1500 + n * 130; tone(t, f, 0.5, 0.05); tone(t, f * 2.7, 0.25, 0.015); }
+  function clink() { if (!soundOn || !ctx) return; var t = ctx.currentTime; [0, 0.09, 0.2].forEach(function (d, i) { var f = 3400 + i * 700 + Math.random() * 300; tone(t + d, f, 0.35, 0.05); tone(t + d, f * 1.5, 0.2, 0.02); }); }
+
+  function reverb() {
+    if (verb) return verb;
+    var len = ctx.sampleRate * 4, buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (var c = 0; c < 2; c++) { var d = buf.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4); }
+    verb = ctx.createConvolver(); verb.buffer = buf; return verb;
+  }
+  var SCALE = [146.8, 174.6, 196, 220, 261.6, 293.7, 349.2, 392];   /* D 小調式，空曠嘅感覺 */
+  function bowed() {   /* 弓擦顫音琴：慢慢浮起、輕輕顫動 */
+    var t = ctx.currentTime, f = SCALE[Math.floor(Math.random() * SCALE.length)], dur = 6.5;
+    [[1, 0.05, "sine"], [2, 0.014, "triangle"], [3.01, 0.006, "sine"]].forEach(function (p) {
+      var o = ctx.createOscillator(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+      o.type = p[2]; o.frequency.value = f * p[0];
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(p[1], t + 2.4); g.gain.linearRampToValueAtTime(p[1] * 0.7, t + 4); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+      lfo.frequency.value = 4.2; lg.gain.value = p[1] * 0.3; lfo.connect(lg); lg.connect(g.gain);
+      o.connect(g); g.connect(master); o.start(t); lfo.start(t); o.stop(t + dur + 0.1); lfo.stop(t + dur + 0.1);
+    });
+  }
+  function waterphone() {   /* 水琴風格：不和諧金屬泛音、慢慢滑音 */
+    var t = ctx.currentTime, base = 380 + Math.random() * 420, dir = Math.random() < 0.5 ? 1.18 : 0.84;
+    [1, 2.76, 5.4, 8.93].forEach(function (r, i) {
+      var o = ctx.createOscillator(), g = ctx.createGain(), vib = ctx.createOscillator(), vg = ctx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(base * r, t); o.frequency.exponentialRampToValueAtTime(base * r * dir, t + 4.5);
+      vib.frequency.value = 5 + i; vg.gain.value = 3 + i * 2; vib.connect(vg); vg.connect(o.frequency);
+      var v = 0.016 / (1 + i * 0.7);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 1.1); g.gain.linearRampToValueAtTime(0.0001, t + 5.5);
+      o.connect(g); g.connect(master); o.start(t); vib.start(t); o.stop(t + 5.6); vib.stop(t + 5.6);
+    });
+  }
+  function startSynth() {
+    master = ctx.createGain(); master.gain.setValueAtTime(0.0001, ctx.currentTime); master.gain.linearRampToValueAtTime(1, ctx.currentTime + 2);
+    var wet = ctx.createGain(); wet.gain.value = 0.9; master.connect(ctx.destination); master.connect(reverb()); verb.connect(wet); wet.connect(ctx.destination);
+    var d1 = ctx.createOscillator(), d2 = ctx.createOscillator(), dg = ctx.createGain();   /* 低沉嘅持續音 */
+    d1.frequency.value = 73.4; d2.frequency.value = 110.2; dg.gain.value = 0.035; d1.connect(dg); d2.connect(dg); dg.connect(master); d1.start(); d2.start();
+    master._drones = [d1, d2];
+    bowed(); timers.push(setInterval(bowed, 4800));
+    timers.push(setTimeout(function loop() { if (!master) return; waterphone(); timers.push(setTimeout(loop, 9000 + Math.random() * 7000)); }, 3500));
+  }
+  function stopSynth() {
+    timers.forEach(function (x) { clearTimeout(x); clearInterval(x); }); timers = [];
+    if (master) { var m = master; m.gain.cancelScheduledValues(ctx.currentTime); m.gain.setValueAtTime(m.gain.value, ctx.currentTime); m.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 1);
+      setTimeout(function () { try { m._drones.forEach(function (o) { o.stop(); }); m.disconnect(); } catch (e) {} }, 1200); master = null; }
+  }
+  function startMusic() {
+    var p; try { p = bgm.play(); } catch (e) { p = null; }
+    if (p && p.then) p.then(function () { usingFile = true; }).catch(function () { usingFile = false; if (soundOn && !master) startSynth(); });
+    else if (soundOn && !master) startSynth();
+  }
+  $("sound").addEventListener("click", function () {
+    soundOn = !soundOn; this.textContent = soundOn ? "Sound On" : "Sound Off"; this.classList.toggle("on", soundOn); this.setAttribute("aria-pressed", String(soundOn));
+    if (soundOn) { ac(); startMusic(); } else { stopSynth(); try { bgm.pause(); } catch (e) {} usingFile = false; }
+  });
+
+  reset();
+})();
+</script>
+</body>
+</html>
