@@ -7,34 +7,9 @@
 
 <title>Food Corner — A Little Corner</title>
 
-<style>
-:root
-  
-  body{
-  margin:0;
-  background-color:#f5f0e7;
-  background-image:
-    radial-gradient(ellipse at 12% 12%,
-      rgba(190,199,190,.48) 0%,
-      transparent 35%),
-    radial-gradient(ellipse at 88% 24%,
-      rgba(205,190,197,.42) 0%,
-      transparent 34%),
-    radial-gradient(ellipse at 5% 65%,
-      rgba(190,201,210,.40) 0%,
-      transparent 32%),
-    radial-gradient(ellipse at 95% 82%,
-      rgba(222,204,178,.40) 0%,
-      transparent 35%),
-    #f5f0e7;
 
-  background-attachment:fixed;
-  color:var(--brown);
-  font-family:Georgia,"Noto Serif TC",serif;
-  line-height:1.6;
-}
-  
-  {
+<style>
+:root{
   --cream:#f5f0e7;
   --brown:#756657;
   --soft:#a39482;
@@ -50,7 +25,18 @@
 
 body{
   margin:0;
-  background:var(--cream);
+  min-height:100vh;
+  background-color:var(--cream);
+  background-image:
+    radial-gradient(ellipse 190px 85px at 12% 12%,
+      rgba(174,190,180,.65) 0%,transparent 75%),
+    radial-gradient(ellipse 230px 95px at 88% 24%,
+      rgba(207,180,190,.58) 0%,transparent 75%),
+    radial-gradient(ellipse 210px 90px at 5% 65%,
+      rgba(171,192,204,.60) 0%,transparent 75%),
+    radial-gradient(ellipse 240px 100px at 95% 82%,
+      rgba(220,195,160,.58) 0%,transparent 75%);
+  background-attachment:fixed;
   color:var(--brown);
   font-family:Georgia,"Noto Serif TC",serif;
   line-height:1.6;
@@ -222,6 +208,9 @@ footer{
   .room{transition:none}
 }
 </style>
+
+
+  
 </head>
 
 <body>
