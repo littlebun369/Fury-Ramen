@@ -1142,6 +1142,85 @@
       iconSoundOff.classList.toggle('hidden', soundEnabled);
     }
 
+let audioCtx = null;
+let soundEnabled = true;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) {
+      audioCtx = new AudioContextClass();
+    }
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+}
+
+function playBell() {
+  initAudio();
+  if (!soundEnabled || !audioCtx) return;
+
+  const now = audioCtx.currentTime;
+  [1318.5, 1760].forEach((freq, idx) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+
+    gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.14 + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.55);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + idx * 0.14);
+    osc.stop(now + idx * 0.14 + 0.58);
+  });
+}
+
+function playFlip() {
+  initAudio();
+  if (!soundEnabled || !audioCtx) return;
+
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(520, now);
+  osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+
+  gain.gain.setValueAtTime(0.08, now);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.1);
+}
+
+function playMatch() {
+  initAudio();
+  if (!soundEnabled || !audioCtx) return;
+
+  const now = audioCtx.currentTime;
+  [659.25, 880].forEach((freq, idx) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+
+    gain.gain.setValueAtTime(0.1, now + idx * 0.09);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.28);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + idx * 0.09);
+    osc.stop(now + idx * 0.09 + 0.3);
+  });
+}
+
+    
     // Event Listeners
     doorTrigger.addEventListener('click', enterGame);
     btnHome.addEventListener('click', goHome);
