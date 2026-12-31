@@ -1179,9 +1179,6 @@ function playDoorbellChime() {
       iconSoundOff.classList.toggle('hidden', soundEnabled);
     }
 
-let audioCtx = null;
-let soundEnabled = true;
-
 function initAudio() {
   if (!audioCtx) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
