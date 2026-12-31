@@ -207,6 +207,22 @@ footer{
 @media(prefers-reduced-motion:reduce){
   .room{transition:none}
 }
+
+
+.room.bakery .enter{
+  background:#ebe4f0;
+  color:#74607d;
+}
+
+  @media(min-width:381px){
+  .room.bakery{
+    grid-column:1 / -1;
+    max-width:260px;
+    width:100%;
+    margin:0 auto;
+  }
+
+  
 </style>
 
 
@@ -400,6 +416,82 @@ footer{
       <span class="enter">Enter Room →</span>
 
     </a>
+
+<!-- BAKERY ROOM -->
+
+    <a class="room bakery" href="bakery.html"
+       aria-label="Enter Bakery Room">
+
+      <svg class="illustration"
+           viewBox="0 0 200 160"
+           role="img"
+           aria-label="A simple hand-drawn layered cake slice">
+
+        <!-- plate -->
+        <ellipse cx="100" cy="118" rx="70" ry="22"
+          fill="#fffdf8"
+          stroke="#bd9184"
+          stroke-width="3"/>
+
+        <ellipse cx="100" cy="118" rx="54" ry="14"
+          fill="none"
+          stroke="#e5d4c6"
+          stroke-width="2"/>
+
+        <!-- cake slice base (mille crepe / layered) -->
+        <path d="M52 108 L52 72 Q100 54 148 72 L148 108 Q100 124 52 108 Z"
+          fill="#f4e6eb"
+          stroke="#9e7a8c"
+          stroke-width="3"
+          stroke-linejoin="round"/>
+
+        <!-- top cream edge -->
+        <path d="M52 72 Q100 54 148 72 Q100 84 52 72 Z"
+          fill="#fffdf8"
+          stroke="#9e7a8c"
+          stroke-width="2.5"/>
+
+        <!-- cake layers -->
+        <g fill="none" stroke="#c9b4d4" stroke-width="2.5" stroke-linecap="round">
+          <path d="M55 83 Q100 94 145 83"/>
+          <path d="M55 95 Q100 106 145 95"/>
+        </g>
+
+        <!-- little berry on top -->
+        <circle cx="100" cy="61" r="7"
+          fill="#c48a97"
+          stroke="#7d4a58"
+          stroke-width="2"/>
+        <path d="M97 54 Q100 47 105 51"
+          fill="none"
+          stroke="#8e987f"
+          stroke-width="2.5"
+          stroke-linecap="round"/>
+
+        <!-- little sparkle -->
+        <g fill="none" stroke="#c9b4d4"
+           stroke-width="2.5" stroke-linecap="round">
+          <path d="M46 46 L46 55"/>
+          <path d="M41.5 50.5 L50.5 50.5"/>
+          <path d="M154 41 L154 49"/>
+          <path d="M150 45 L158 45"/>
+        </g>
+
+      </svg>
+
+      <h2>Bakery Room</h2>
+
+      <p class="zh">烘焙小屋</p>
+
+      <p class="room-caption">
+        A sweet pause.<br>
+        A little memory game.
+      </p>
+
+      <span class="enter">Enter Room →</span>
+
+    </a>
+    
 
   </div>
 
