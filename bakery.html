@@ -1104,6 +1104,43 @@
       rewardUploadInput.value = '';
     });
 
+let bakeryAudioCtx = null;
+
+function initAudio() {
+  if (!bakeryAudioCtx) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      bakeryAudioCtx = new AudioCtx();
+    }
+  }
+  if (bakeryAudioCtx && bakeryAudioCtx.state === 'suspended') {
+    bakeryAudioCtx.resume().catch(() => {});
+  }
+}
+
+function playDoorbellChime() {
+  initAudio();
+  if (!bakeryAudioCtx) return;
+  if (typeof soundEnabled !== 'undefined' && !soundEnabled) return;
+
+  const now = bakeryAudioCtx.currentTime;
+  [1318.5, 1760].forEach((freq, idx) => {
+    const osc = bakeryAudioCtx.createOscillator();
+    const gain = bakeryAudioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+
+    gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.14 + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.55);
+
+    osc.connect(gain);
+    gain.connect(bakeryAudioCtx.destination);
+    osc.start(now + idx * 0.14);
+    osc.stop(now + idx * 0.14 + 0.58);
+  });
+}
+    
     function enterGame() {
       initAudio();
       playDoorbellChime();
