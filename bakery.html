@@ -9,6 +9,7 @@
     :root {
       --bg-cream: #F5F0E8;
       --surface-light: #FAF7F2;
+      --warm-white: #FDFBF8;
       --dusty-rose: #D8B4B4;
       --burgundy: #7D3E4D;
       --burgundy-soft: #914B5B;
@@ -27,6 +28,7 @@
       --alert-red: #C87B74;
     }
 
+    /* Fixed universal selector (replaces invalid '-' selector) */
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -44,13 +46,42 @@
       font-family: ui-rounded, 'Hiragino Maru Gothic ProN', 'Quicksand', system-ui, -apple-system, sans-serif;
     }
 
-    /* Subtle paper grain feel */
+    /* Subtle paper grain texture */
     .paper-texture {
       background-image:
         radial-gradient(rgba(74, 66, 61, 0.04) 1px, transparent 0),
         radial-gradient(rgba(201, 157, 136, 0.05) 1px, transparent 0);
       background-size: 28px 28px;
       background-position: 0 0, 14px 14px;
+    }
+
+    /* Always-accessible top-left return link to Food Court */
+    .top {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 999;
+      pointer-events: auto;
+    }
+
+    .back-food-court {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 15px;
+      border: 1.5px solid #d8cbbe;
+      border-radius: 20px;
+      background: rgba(244, 238, 229, 0.95);
+      color: #76695f;
+      font-size: 12px;
+      text-decoration: none;
+      box-shadow: 0 2px 0 rgba(74, 66, 61, 0.08);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      pointer-events: auto;
+    }
+
+    .back-food-court:hover {
+      background: #ebe3d7;
+      transform: translateY(-1px);
     }
 
     /* Scene Transitions */
@@ -60,20 +91,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .scene-hidden {
       opacity: 0;
       pointer-events: none;
       transform: scale(1.03);
-    }
-
-    .scene-bg-blur {
-      opacity: 0.22;
-      filter: blur(2.5px);
-      pointer-events: none;
-      transform: scale(1.04);
     }
 
     /* Door & Doorbell Animations */
@@ -103,11 +127,11 @@
 
     @keyframes pulseGlow {
       0%, 100% { opacity: 0.2; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.06); }
+      50% { opacity: 0.5; transform: scale(1.05); }
     }
 
     .bell-group {
-      transform-origin: 515px 158px;
+      transform-origin: 535px 158px;
       animation: bellIdleSway 3.4s ease-in-out infinite;
     }
 
@@ -117,13 +141,13 @@
 
     .door-glow {
       animation: pulseGlow 2.6s ease-in-out infinite;
-      transform-origin: 515px 310px;
+      transform-origin: 534px 310px;
       transition: opacity 0.3s ease;
     }
 
     .door-panel {
-      transform-origin: 452px 300px;
-      transition: transform 0.85s cubic-bezier(0.32, 0.72, 0, 1);
+      transform-origin: 472px 300px;
+      transition: transform 0.8s cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     .door-open .door-panel {
@@ -141,7 +165,7 @@
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
-      transition: transform 0.52s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.45s ease;
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.45s ease;
       cursor: pointer;
     }
 
@@ -173,9 +197,7 @@
       box-shadow: 0 3px 0 rgba(74, 66, 61, 0.08);
     }
 
-    /* Card Back: Light Purple, White & Delicate Gold */
     .card-back {
-      background-color: var(--card-purple);
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
@@ -214,21 +236,21 @@
     /* Rising Coffee Steam */
     @keyframes steamRise1 {
       0% { transform: translateY(10px) translateX(0px) scaleX(0.9); opacity: 0; }
-      25% { opacity: 0.85; }
-      65% { opacity: 0.5; transform: translateY(-20px) translateX(4px) scaleX(1.08); }
+      25% { opacity: 0.88; }
+      65% { opacity: 0.52; transform: translateY(-20px) translateX(4px) scaleX(1.08); }
       100% { transform: translateY(-48px) translateX(-3px) scaleX(1.2); opacity: 0; }
     }
 
     @keyframes steamRise2 {
       0% { transform: translateY(12px) translateX(0px) scaleX(1); opacity: 0; }
-      30% { opacity: 0.78; }
+      30% { opacity: 0.8; }
       70% { opacity: 0.45; transform: translateY(-26px) translateX(-5px) scaleX(1.1); }
       100% { transform: translateY(-54px) translateX(4px) scaleX(1.25); opacity: 0; }
     }
 
     @keyframes steamRise3 {
       0% { transform: translateY(8px) translateX(0px) scaleX(0.95); opacity: 0; }
-      28% { opacity: 0.7; }
+      28% { opacity: 0.72; }
       68% { opacity: 0.4; transform: translateY(-18px) translateX(3px) scaleX(1.1); }
       100% { transform: translateY(-42px) translateX(-2px) scaleX(1.15); opacity: 0; }
     }
@@ -237,7 +259,7 @@
     .steam-2 { animation: steamRise2 3.2s ease-in-out infinite 0.9s; transform-origin: center; }
     .steam-3 { animation: steamRise3 2.5s ease-in-out infinite 1.7s; transform-origin: center; }
 
-    /* Konpeito gentle twinkle/float */
+    /* Konpeito gentle float */
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-5px) rotate(8deg); }
@@ -294,32 +316,16 @@
     .result-modal-enter {
       animation: cardPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-
-    /* Upload frame dashed styling */
-    .reward-frame {
-      position: relative;
-      width: 100%;
-      min-height: 200px;
-      border-radius: 1.5rem;
-      border: 2px dashed rgba(200, 169, 106, 0.65);
-      background-color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 0.75rem;
-    }
   </style>
 </head>
 
 <body class="paper-texture">
+  <!-- Top-left link back to Food Court -->
   <div class="top">
     <a class="back-food-court" href="index.html">← Food Court</a>
   </div>
 
-  
-
-  <!-- SCENE 1: BAKERY SHOP ENTRANCE -->
+  <!-- SCENE 1: BAKERY SHOP ENTRANCE & DOORBELL -->
   <div id="scene-shop" class="scene p-2 sm:p-4">
     <div class="w-full max-w-4xl h-full max-h-[680px] flex items-center justify-center">
       <svg id="bakery-svg" viewBox="0 0 800 520" class="w-full h-auto max-h-full drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
@@ -331,21 +337,20 @@
         <rect x="22" y="331" width="756" height="108" fill="#EFE3C8" opacity="0.45"/>
 
         <!-- Floor -->
-        <rect x="22" y="438" width="756" height="60" rx="0" fill="#E6DDD0"/>
+        <rect x="22" y="438" width="756" height="60" fill="#E6DDD0"/>
         <path d="M22 438 H778" stroke="#4A423D" stroke-width="2" stroke-linecap="round"/>
 
-        <!-- Subtle Striped Awning Top -->
+        <!-- Striped Awning Top -->
         <g>
           <path d="M22 48 Q22 22 48 22 H752 Q778 22 778 48 V78 H22 Z" fill="#D8B4B4" opacity="0.45"/>
           <path d="M90 22 V78 M160 22 V78 M230 22 V78 M300 22 V78 M370 22 V78 M440 22 V78 M510 22 V78 M580 22 V78 M650 22 V78 M720 22 V78" stroke="#FAF7F2" stroke-width="18" opacity="0.55"/>
-          <!-- Scallop border -->
           <path d="M22 78 Q56 102 90 78 Q124 102 158 78 Q192 102 226 78 Q260 102 294 78 Q328 102 362 78 Q396 102 430 78 Q464 102 498 78 Q532 102 566 78 Q600 102 634 78 Q668 102 702 78 Q740 102 778 78" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M22 78 Q56 102 90 78 Q124 102 158 78 Q192 102 226 78 Q260 102 294 78 Q328 102 362 78 Q396 102 430 78 Q464 102 498 78 Q532 102 566 78 Q600 102 634 78 Q668 102 702 78 Q740 102 778 78" fill="#D8B4B4" opacity="0.25"/>
         </g>
 
-        <!-- LEFT: LOWER GLASS CAKE DISPLAY FRIDGE + TWO GLASS JARS ON TOP -->
+        <!-- LEFT: LOWER GLASS CAKE DISPLAY FRIDGE + 2 JARS ON TOP -->
         <g id="cake-fridge">
-          <!-- Jar 1: Cookies on counter top -->
+          <!-- Jar 1: Cookies -->
           <g transform="translate(110, 178)">
             <rect x="6" y="4" width="40" height="8" rx="3" fill="#C99D88" stroke="#4A423D" stroke-width="1.6"/>
             <rect x="2" y="12" width="48" height="46" rx="10" fill="#FFFFFF" fill-opacity="0.55" stroke="#4A423D" stroke-width="1.8"/>
@@ -358,7 +363,7 @@
             <circle cx="23" cy="31" r="1.2" fill="#4A423D"/>
           </g>
 
-          <!-- Jar 2: Coffee beans on counter top -->
+          <!-- Jar 2: Coffee beans -->
           <g transform="translate(182, 182)">
             <rect x="6" y="4" width="38" height="8" rx="3" fill="#7D3E4D" stroke="#4A423D" stroke-width="1.6"/>
             <rect x="2" y="12" width="46" height="42" rx="10" fill="#FFFFFF" fill-opacity="0.55" stroke="#4A423D" stroke-width="1.8"/>
@@ -369,9 +374,9 @@
             <ellipse cx="34" cy="34" rx="5.5" ry="3.8" transform="rotate(-25 34 34)" fill="#6E5046" stroke="#4A423D" stroke-width="1.1"/>
           </g>
 
-          <!-- Lower Fridge Outer Body -->
+          <!-- Lower Fridge Body -->
           <rect x="64" y="236" width="340" height="202" rx="18" fill="#F5F0E8" stroke="#4A423D" stroke-width="2"/>
-          <!-- Base Cabinet (Burgundy) -->
+          <!-- Base Cabinet -->
           <rect x="64" y="382" width="340" height="56" rx="6" fill="#7D3E4D" stroke="#4A423D" stroke-width="2"/>
           <line x1="176" y1="382" x2="176" y2="438" stroke="#4A423D" stroke-width="1.6"/>
           <line x1="290" y1="382" x2="290" y2="438" stroke="#4A423D" stroke-width="1.6"/>
@@ -380,14 +385,12 @@
 
           <!-- Glass Display Interior -->
           <rect x="78" y="248" width="312" height="122" rx="10" fill="#ECE8F2" opacity="0.7" stroke="#4A423D" stroke-width="1.6"/>
-          <!-- Glass Shelf -->
           <line x1="78" y1="310" x2="390" y2="310" stroke="#4A423D" stroke-width="1.5"/>
-          <!-- Diagonal glass reflection -->
           <path d="M98 252 L145 252 L110 366 L86 366 Z" fill="#FFFFFF" opacity="0.45"/>
           <path d="M300 252 L326 252 L292 366 L268 366 Z" fill="#FFFFFF" opacity="0.35"/>
 
-          <!-- Top Shelf: Varied cakes -->
-          <!-- 1. Round Birthday Mousse Cake (No candles) -->
+          <!-- Top Shelf: 3 cakes -->
+          <!-- 1. Round Mousse Cake (no candles) -->
           <g transform="translate(96, 260)">
             <ellipse cx="38" cy="44" rx="30" ry="4" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.4"/>
             <rect x="14" y="20" width="48" height="24" rx="5" fill="#C9BDD6" stroke="#4A423D" stroke-width="1.5"/>
@@ -395,7 +398,7 @@
             <circle cx="38" cy="17" r="4" fill="#7D3E4D" stroke="#4A423D" stroke-width="1.2"/>
           </g>
 
-          <!-- 2. Sliced Mille Crepe Cake -->
+          <!-- 2. Sliced Mille Crepe -->
           <g transform="translate(184, 264)">
             <ellipse cx="32" cy="40" rx="28" ry="4" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.4"/>
             <path d="M10 38 L54 38 L54 16 L10 26 Z" fill="#EFE3C8" stroke="#4A423D" stroke-width="1.5" stroke-linejoin="round"/>
@@ -414,7 +417,7 @@
             <circle cx="44" cy="22" r="4" fill="#D8B4B4" stroke="#4A423D" stroke-width="1.2"/>
           </g>
 
-          <!-- Bottom Shelf: Varied cake shapes -->
+          <!-- Bottom Shelf: 3 cakes -->
           <!-- 4. Roll Cake -->
           <g transform="translate(96, 322)">
             <ellipse cx="32" cy="40" rx="28" ry="4" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.4"/>
@@ -431,7 +434,7 @@
             <circle cx="30" cy="12" r="4" fill="#D8BA70" stroke="#4A423D" stroke-width="1.2"/>
           </g>
 
-          <!-- 6. Dome Cake (Lavender Mousse) -->
+          <!-- 6. Dome Cake -->
           <g transform="translate(274, 322)">
             <ellipse cx="34" cy="40" rx="28" ry="4" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.4"/>
             <path d="M12 38 C12 12 56 12 56 38 Z" fill="#B8A8CA" stroke="#4A423D" stroke-width="1.5"/>
@@ -440,44 +443,33 @@
           </g>
         </g>
 
-        <!-- CENTER: INTERACTIVE SHOP DOOR & TRADITIONAL DOOR BELL -->
+        <!-- CENTER: INTERACTIVE SHOP DOOR & HANGING BRASS DOORBELL -->
         <g id="door-trigger" class="door-trigger" role="button" aria-label="Enter bakery">
-          <!-- Soft inviting aura behind door -->
           <rect class="door-glow" x="454" y="162" width="160" height="282" rx="18" fill="#EFE3C8" opacity="0.28"/>
 
-          <!-- Door Frame -->
           <rect x="462" y="170" width="144" height="268" rx="14" fill="#EFE3C8" stroke="#4A423D" stroke-width="2.2"/>
-          <!-- Inside warm shop light when opened -->
           <rect x="472" y="180" width="124" height="258" rx="8" fill="#FFF7EB"/>
 
-          <!-- Moving Door Panel (Burgundy) -->
           <g class="door-panel">
             <rect x="472" y="180" width="124" height="258" rx="8" fill="#7D3E4D" stroke="#4A423D" stroke-width="2"/>
-            <!-- Door Window -->
             <rect x="488" y="198" width="92" height="122" rx="8" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.8"/>
             <line x1="534" y1="198" x2="534" y2="320" stroke="#4A423D" stroke-width="1.4"/>
             <line x1="488" y1="259" x2="580" y2="259" stroke="#4A423D" stroke-width="1.4"/>
-            <!-- Lower decorative panel -->
             <rect x="488" y="340" width="92" height="78" rx="6" fill="none" stroke="#EFE3C8" stroke-width="1.6" opacity="0.7"/>
-            <!-- Brass Door Handle -->
             <rect x="576" y="294" width="6" height="28" rx="3" fill="#D5B16D" stroke="#4A423D" stroke-width="1.5"/>
           </g>
 
-          <!-- Traditional Hanging Brass Doorbell at Top -->
+          <!-- Hanging Brass Doorbell -->
           <g id="doorbell" class="bell-group">
-            <!-- Mount -->
             <path d="M535 158 V178" stroke="#4A423D" stroke-width="2" stroke-linecap="round"/>
             <circle cx="535" cy="158" r="4" fill="#D5B16D" stroke="#4A423D" stroke-width="1.5"/>
-            <!-- Bell dome -->
             <path d="M520 202 C520 182 550 182 550 202 L554 208 H516 Z" fill="#D5B16D" stroke="#4A423D" stroke-width="1.8" stroke-linejoin="round"/>
-            <!-- Clapper -->
             <circle cx="535" cy="210" r="3.8" fill="#4A423D"/>
-            <!-- Subtle chime arcs -->
             <path d="M509 186 Q503 196 509 206" fill="none" stroke="#C99D88" stroke-width="1.8" stroke-linecap="round"/>
             <path d="M561 186 Q567 196 561 206" fill="none" stroke="#C99D88" stroke-width="1.8" stroke-linecap="round"/>
           </g>
 
-          <!-- Visual tap/push cue -->
+          <!-- Subtle tap cue -->
           <g transform="translate(534, 466)">
             <circle r="16" fill="#C9BDD6" opacity="0.65" stroke="#4A423D" stroke-width="1.5"/>
             <path d="M0 7 V-5 M-5 0 L0 -5 L5 0" fill="none" stroke="#4A423D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -491,9 +483,8 @@
   <div id="scene-game" class="scene scene-hidden p-4 sm:p-6">
     <div class="w-full max-w-[460px] flex flex-col items-center gap-4 sm:gap-5">
 
-      <!-- Minimalist Icon-Only Header -->
+      <!-- Icon-only Header -->
       <div class="w-full flex items-center justify-between px-1">
-        <!-- Home / Door Icon -->
         <button id="btn-home" class="icon-btn w-11 h-11" aria-label="Home">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/>
@@ -502,7 +493,6 @@
           </svg>
         </button>
 
-        <!-- Countdown Timer (Icon + Number Only) -->
         <div id="timer-pill" class="flex items-center gap-2 px-5 py-2 rounded-full bg-[#FAF7F2] border-2 border-[#4A423D] shadow-[0_3px_0_rgba(74,66,61,0.12)] transition-colors">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 22h14"/>
@@ -513,16 +503,13 @@
           <span id="timer-value" class="text-xl font-bold tabular-nums leading-none">45</span>
         </div>
 
-        <!-- Right controls: Sound & Restart -->
         <div class="flex items-center gap-2">
           <button id="btn-sound" class="icon-btn w-11 h-11" aria-label="Sound">
-            <!-- Volume On Icon -->
             <svg id="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
             </svg>
-            <!-- Volume Off Icon -->
             <svg id="icon-sound-off" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
               <line x1="23" y1="9" x2="17" y2="15"/>
@@ -541,22 +528,18 @@
 
       <!-- 4x4 Memory Card Grid -->
       <div id="card-grid" class="w-full grid grid-cols-4 gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-3xl bg-[#F5F0E8]/70 border-2 border-[#4A423D]/20 backdrop-blur-[2px]">
-        <!-- Cards injected by JS -->
       </div>
     </div>
   </div>
 
-  <!-- SCENE 3: WIN / LOSE RESULT OVERLAY (With direct image upload space) -->
+  <!-- SCENE 3: WIN / LOSE RESULT OVERLAY -->
   <div id="scene-result" class="scene scene-hidden bg-[#4A423D]/20 backdrop-blur-[3px] p-4 z-30">
     <div id="result-card" class="relative overflow-hidden w-full max-w-sm rounded-[2rem] bg-[#FAF7F2] border-2 border-[#4A423D] shadow-[0_12px_30px_rgba(74,66,61,0.16)] p-6 sm:p-7 flex flex-col items-center gap-5">
-      <!-- Confetti layer (only visible on win) -->
       <div id="confetti-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-      <!-- Reward Illustration Container -->
-      <div id="result-illustration" class="relative z-10 w-full flex items-center justify-center min-h-[190px]">
-        <!-- Injected dynamically -->
-      </div>
 
-      <!-- Optional Reward Image Upload Control -->
+      <div id="result-illustration" class="relative z-10 w-full flex items-center justify-center min-h-[190px]"></div>
+
+      <!-- Camera Upload Button for Custom Win/Lose Image -->
       <div class="relative z-10 flex items-center justify-center">
         <label class="icon-btn px-4 h-10 gap-2 text-xs font-medium tracking-wide bg-[#FAF7F2]">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -568,7 +551,7 @@
         </label>
       </div>
 
-      <!-- Replay & Home Icon Buttons -->
+      <!-- Home & Replay Buttons -->
       <div class="relative z-10 flex items-center justify-center gap-4">
         <button id="btn-result-home" class="icon-btn w-12 h-12" aria-label="Home">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -591,16 +574,15 @@
   <script>
     /**
      * EASY IMAGE SWAP:
-     * Paste 8 local image paths (e.g., 'images/1.jpg') or image URLs into CUSTOM_IMAGES
-     * to replace the built-in Morandi SVG wagashi illustrations.
+     * Add up to 8 image URLs/paths in CUSTOM_IMAGES to replace the built-in SVG sweets.
      */
     const CUSTOM_IMAGES = [];
 
     const GAME_DURATION = 45;
 
-    // 8 Built-in Minimalist Morandi SVG Wagashi / Bakery Illustrations
+    // 8 Distinct Morandi Sweet / Wagashi SVG Illustrations
     const SVG_SWEETS = [
-      // 0: Strawberry Daifuku (いちご大福)
+      // 0: Strawberry Daifuku
       `<svg viewBox="0 0 100 100" class="w-full h-full">
         <ellipse cx="50" cy="76" rx="34" ry="8" fill="#E6DDD0"/>
         <path d="M18 66 C18 32 82 32 82 66 C82 78 18 78 18 66 Z" fill="#FAF7F2" stroke="#4A423D" stroke-width="2.4"/>
@@ -612,7 +594,7 @@
         <circle cx="50" cy="41" r="1.6" fill="#FAF7F2"/>
       </svg>`,
 
-      // 1: Sakura Mochi (桜餅)
+      // 1: Sakura Mochi
       `<svg viewBox="0 0 100 100" class="w-full h-full">
         <ellipse cx="50" cy="76" rx="34" ry="8" fill="#E6DDD0"/>
         <ellipse cx="50" cy="56" rx="30" ry="20" fill="#D8B4B4" stroke="#4A423D" stroke-width="2.4"/>
@@ -621,7 +603,8 @@
         <circle cx="50" cy="40" r="5" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.6"/>
         <circle cx="50" cy="40" r="1.8" fill="#D8B4B4"/>
       </svg>`,
-      // 3: Dango Skewers (三色団子)
+
+      // 2: Dango Skewers
       `<svg viewBox="0 0 100 100" class="w-full h-full">
         <line x1="26" y1="78" x2="76" y2="24" stroke="#4A423D" stroke-width="3" stroke-linecap="round"/>
         <circle cx="66" cy="35" r="13" fill="#D8B4B4" stroke="#4A423D" stroke-width="2.2"/>
@@ -632,7 +615,7 @@
         <circle cx="30" cy="65" r="2.2" fill="#FAF7F2" opacity="0.6"/>
       </svg>`,
 
-      // 4: Lavender Roll Cake (紫芋ロール)
+      // 3: Lavender Roll Cake
       `<svg viewBox="0 0 100 100" class="w-full h-full">
         <ellipse cx="50" cy="76" rx="34" ry="8" fill="#E6DDD0"/>
         <circle cx="50" cy="52" r="26" fill="#C9BDD6" stroke="#4A423D" stroke-width="2.4"/>
@@ -641,7 +624,7 @@
         <path d="M50 42 C58 42 58 58 46 58 C38 58 38 46 48 46 C52 46 52 52 48 52" fill="none" stroke="#4A423D" stroke-width="1.6" stroke-linecap="round"/>
       </svg>`,
 
-      // 5: Sliced Shortcake (ショートケーキ)
+      // 4: Sliced Shortcake
       `<svg viewBox="0 0 100 100" class="w-full h-full">
         <ellipse cx="50" cy="78" rx="36" ry="7" fill="#E6DDD0"/>
         <path d="M22 72 L78 72 L78 40 L22 54 Z" fill="#EFE3C8" stroke="#4A423D" stroke-width="2.3" stroke-linejoin="round"/>
@@ -652,148 +635,36 @@
         <path d="M52 25 L56 20 L60 25" fill="none" stroke="#B8A8CA" stroke-width="2" stroke-linecap="round"/>
       </svg>`,
 
-      // 3: Dango Skewers
+      // 5: Fruit Tart
       `<svg viewBox="0 0 100 100" class="w-full h-full">
-        <line x1="26" y1="78" x2="76" y2="24" stroke="#4A423D" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="66" cy="35" r="13" fill="#D8B4B4" stroke="#4A423D" stroke-width="2.2"/>
-        <circle cx="50" cy="52" r="13" fill="#FAF7F2" stroke="#4A423D" stroke-width="2.2"/>
-        <circle cx="34" cy="69" r="13" fill="#B4C3B6" stroke="#4A423D" stroke-width="2.2"/>
-        <circle cx="62" cy="31" r="2.2" fill="#FAF7F2" opacity="0.7"/>
-        <circle cx="46" cy="48" r="2.2" fill="#E6DDD0" opacity="0.7"/>
-        <circle cx="30" cy="65" r="2.2" fill="#FAF7F2" opacity="0.6"/>
+        <ellipse cx="50" cy="77" rx="35" ry="7" fill="#E6DDD0"/>
+        <path d="M20 56 L28 74 H72 L80 56 Z" fill="#C99D88" stroke="#4A423D" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M20 56 Q35 45 50 56 Q65 45 80 56 Z" fill="#EFE3C8" stroke="#4A423D" stroke-width="1.8"/>
+        <circle cx="36" cy="49" r="6" fill="#D8B4B4" stroke="#4A423D" stroke-width="1.6"/>
+        <circle cx="50" cy="46" r="6.5" fill="#C9BDD6" stroke="#4A423D" stroke-width="1.6"/>
+        <circle cx="64" cy="49" r="6" fill="#7D3E4D" stroke="#4A423D" stroke-width="1.6"/>
       </svg>`,
 
-      // 4: Matcha Roll Cake
+      // 6: Macaron Pair
       `<svg viewBox="0 0 100 100" class="w-full h-full">
-        <ellipse cx="50" cy="76" rx="34" ry="8" fill="#E6DDD0"/>
-        <circle cx="50" cy="52" r="26" fill="#B4C3B6" stroke="#4A423D" stroke-width="2.4"/>
-        <circle cx="50" cy="52" r="18" fill="#FAF7F2" stroke="#4A423D" stroke-width="2"/>
-        <path d="M50 42 C58 42 58 58 46 58 C38 58 38 46 48 46 C52 46 52 52 48 52" fill="none" stroke="#B4C3B6" stroke-width="5" stroke-linecap="round"/>
-        <path d="M50 42 C58 42 58 58 46 58 C38 58 38 46 48 46 C52 46 52 52 48 52" fill="none" stroke="#4A423D" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="50" cy="78" rx="34" ry="7" fill="#E6DDD0"/>
+        <rect x="22" y="54" width="56" height="10" rx="5" fill="#C9BDD6" stroke="#4A423D" stroke-width="2.2"/>
+        <rect x="26" y="48" width="48" height="7" rx="3.5" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.8"/>
+        <rect x="22" y="38" width="56" height="10" rx="5" fill="#C9BDD6" stroke="#4A423D" stroke-width="2.2"/>
+        <path d="M36 41 Q50 44 64 41" fill="none" stroke="#FAF7F2" stroke-width="1.5" stroke-linecap="round"/>
       </svg>`,
 
-      // 5: Sliced Shortcake
+      // 7: Dorayaki Pancake
       `<svg viewBox="0 0 100 100" class="w-full h-full">
-        <ellipse cx="50" cy="78" rx="36" ry="7" fill="#E6DDD0"/>
-        <path d="M22 72 L78 72 L78 40 L22 54 Z" fill="#EFE3C8" stroke="#4A423D" stroke-width="2.3" stroke-linejoin="round"/>
-        <path d="M22 62 L78 55" stroke="#FAF7F2" stroke-width="7"/>
-        <path d="M22 62 L78 55" stroke="#D8B4B4" stroke-width="2.5"/>
-        <path d="M22 54 L78 40" stroke="#FAF7F2" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="56" cy="34" r="9" fill="#C87B74" stroke="#4A423D" stroke-width="2"/>
-        <path d="M52 25 L56 20 L60 25" fill="none" stroke="#B4C3B6" stroke-width="2" stroke-linecap="round"/>
-      </svg>`,
-
-      // 6: Butter Cookie
-      `<svg viewBox="0 0 100 100" class="w-full h-full">
-        <ellipse cx="50" cy="78" rx="30" ry="6" fill="#E6DDD0"/>
-        <circle cx="50" cy="50" r="27" fill="#C99D88" stroke="#4A423D" stroke-width="2.4"/>
-        <circle cx="40" cy="40" r="3" fill="#4A423D"/>
-        <circle cx="60" cy="42" r="2.6" fill="#4A423D"/>
-        <circle cx="46" cy="58" r="3.2" fill="#4A423D"/>
-        <circle cx="62" cy="58" r="2.4" fill="#4A423D"/>
-        <circle cx="34" cy="54" r="2.2" fill="#4A423D"/>
-        <circle cx="51" cy="36" r="1.8" fill="#4A423D"/>
-      </svg>`,
-
-      // 7: Custard Pudding
-      `<svg viewBox="0 0 100 100" class="w-full h-full">
-        <ellipse cx="50" cy="76" rx="34" ry="8" fill="#E6DDD0"/>
-        <path d="M26 70 L34 38 H66 L74 70 Z" fill="#EFE3C8" stroke="#4A423D" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M32 46 Q42 54 50 47 Q58 54 68 46 L66 38 H34 Z" fill="#8C624A" stroke="#4A423D" stroke-width="2" stroke-linejoin="round"/>
-        <circle cx="50" cy="30" r="6" fill="#C87B74" stroke="#4A423D" stroke-width="1.8"/>
+        <ellipse cx="50" cy="78" rx="35" ry="7" fill="#E6DDD0"/>
+        <ellipse cx="50" cy="60" rx="30" ry="11" fill="#C99D88" stroke="#4A423D" stroke-width="2.3"/>
+        <ellipse cx="50" cy="54" rx="27" ry="7" fill="#7D3E4D" stroke="#4A423D" stroke-width="1.8"/>
+        <ellipse cx="50" cy="47" rx="30" ry="11" fill="#D5B18C" stroke="#4A423D" stroke-width="2.3"/>
+        <path d="M34 45 Q50 51 66 45" fill="none" stroke="#FAF7F2" stroke-width="1.8" stroke-linecap="round"/>
       </svg>`
     ];
 
-    // WIN ILLUSTRATION: Mille Crepe Cake + Steaming Hot Coffee
-    const WIN_SVG = `
-      <svg viewBox="0 0 280 180" class="w-full max-w-[260px] h-auto" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="95" cy="148" rx="68" ry="12" fill="#E6DDD0"/>
-        <ellipse cx="212" cy="148" rx="44" ry="10" fill="#E6DDD0"/>
-
-        <!-- MILLE CREPE CAKE -->
-        <g transform="translate(36, 48)">
-          <path d="M8 94 L112 94 L112 22 L8 50 Z" fill="#EFE3C8" stroke="#4A423D" stroke-width="2.4" stroke-linejoin="round"/>
-          <line x1="8" y1="86" x2="112" y2="82" stroke="#C99D88" stroke-width="2.1"/>
-          <line x1="8" y1="78" x2="112" y2="70" stroke="#FAF7F2" stroke-width="2.6"/>
-          <line x1="8" y1="74" x2="112" y2="66" stroke="#C99D88" stroke-width="2"/>
-          <line x1="8" y1="67" x2="112" y2="55" stroke="#FAF7F2" stroke-width="2.6"/>
-          <line x1="8" y1="63" x2="112" y2="51" stroke="#C99D88" stroke-width="2"/>
-          <line x1="8" y1="56" x2="112" y2="40" stroke="#FAF7F2" stroke-width="2.6"/>
-          <line x1="8" y1="52" x2="112" y2="36" stroke="#C99D88" stroke-width="2"/>
-          <line x1="8" y1="45" x2="112" y2="25" stroke="#FAF7F2" stroke-width="2.4"/>
-        <!-- Burgundy Star Konpeito -->
-        <g class="float-slow-3" transform="translate(76, 134)">
-          <polygon points="0,-8 2.5,-3 8,-2 4,2 5,7 0,4.5 -5,7 -4,2 -8,-2 -2.5,-3" fill="#C9BDD6" stroke="#4A423D" stroke-width="1.6" stroke-linejoin="round"/>
-        </g>
-
-        <!-- HOT COFFEE WITH RISING WHITE STEAM -->
-        <g transform="translate(172, 62)">
-          <path class="steam-1" d="M26 24 C20 12 34 6 28 -8" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
-          <path class="steam-2" d="M40 22 C46 8 32 0 38 -14" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-          <path class="steam-3" d="M54 24 C48 14 60 6 54 -6" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-          <path class="steam-1" d="M26 24 C20 12 34 6 28 -8" fill="none" stroke="#A8B8C0" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
-          <path class="steam-2" d="M40 22 C46 8 32 0 38 -14" fill="none" stroke="#A8B8C0" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
-
-          <ellipse cx="40" cy="84" rx="34" ry="7" fill="#FAF7F2" stroke="#4A423D" stroke-width="2"/>
-          <path d="M68 42 C82 42 82 68 65 68" fill="none" stroke="#4A423D" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M12 32 H68 V64 C68 78 56 84 40 84 C24 84 12 78 12 64 Z" fill="#A8B8C0" stroke="#4A423D" stroke-width="2.4" stroke-linejoin="round"/>
-          <ellipse cx="40" cy="32" rx="28" ry="6" fill="#6E5046" stroke="#4A423D" stroke-width="2"/>
-          <path d="M40 34 C37 31 35 30 37 29 C38 28 39 29 40 30 C41 29 42 28 43 29 C45 30 43 31 40 34 Z" fill="#FAF7F2" opacity="0.85"/>
-        </g>
-      </svg>
-    `;
-
-    // LOSE ILLUSTRATION: Wrapped Handmade Candy + Konpeito
-    const LOSE_SVG = `
-      <svg viewBox="0 0 260 170" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
-        <g class="float-slow-1" transform="translate(52, 42)">
-          <polygon points="0,-10 3,-4 10,-3 5,2 6,9 0,6 -6,9 -5,2 -10,-3 -3,-4" fill="#D8B4B4" stroke="#4A423D" stroke-width="1.6" stroke-linejoin="round"/>
-        </g>
-        <g class="float-slow-2" transform="translate(208, 48)">
-          <polygon points="0,-9 3,-3 9,-2 4,2 5,8 0,5 -5,8 -4,2 -9,-2 -3,-3" fill="#A8B8C0" stroke="#4A423D" stroke-width="1.6" stroke-linejoin="round"/>
-        </g>
-        <g class="float-slow-3" transform="translate(76, 134)">
-          <polygon points="0,-8 2.5,-3 8,-2 4,2 5,7 0,4.5 -5,7 -4,2 -8,-2 -2.5,-3" fill="#B4C3B6" stroke="#4A423D" stroke-width="1.6" stroke-linejoin="round"/>
-        </g>
-        <g class="float-slow-1" transform="translate(186, 132)">
-          <polygon points="0,-9 3,-3 9,-2 4,2 5,8 0,5 -5,8 -4,2 -9,-2 -3,-3" fill="#EFE3C8" stroke="#4A423D" stroke-width="1.6" stroke-linejoin="round"/>
-        </g>
-        <g class="float-slow-2" transform="translate(130, 30)">
-          <polygon points="0,-6 2,-2 6,-1.5 3,1.5 4,5.5 0,3.5 -4,5.5 -3,1.5 -6,-1.5 -2,-2" fill="#D9CEE2" stroke="#4A423D" stroke-width="1.4" stroke-linejoin="round"/>
-        </g>
-
-        <ellipse cx="130" cy="126" rx="64" ry="9" fill="#E6DDD0"/>
-
-        <g transform="translate(130, 92)">
-          <path d="M-36 -6 L-64 -20 L-58 -2 L-68 12 L-36 8 Z" fill="#EFE3C8" stroke="#4A423D" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M36 -6 L64 -20 L58 -2 L68 12 L36 8 Z" fill="#EFE3C8" stroke="#4A423D" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="-38" y="-22" width="76" height="44" rx="22" fill="#D8B4B4" stroke="#4A423D" stroke-width="2.4"/>
-          <path d="M-16 -21 L-4 21 M6 -21 L18 21" stroke="#FAF7F2" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
-          <g transform="translate(0, -24)">
-            <path d="M0 0 C-14 -16 -26 -2 -2 2 Z" fill="#A8B8C0" stroke="#4A423D" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M0 0 C14 -16 26 -2 2 2 Z" fill="#A8B8C0" stroke="#4A423D" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M-2 2 L-8 14 M2 2 L8 14" stroke="#A8B8C0" stroke-width="3" stroke-linecap="round"/>
-            <path d="M-2 2 L-8 14 M2 2 L8 14" stroke="#4A423D" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="0" cy="0" r="3.5" fill="#EFE3C8" stroke="#4A423D" stroke-width="1.6"/>
-          </g>
-        </g>
-      </svg>
-    `;
-
-    // State
-    let audioCtx = null;
-    let soundEnabled = true;
-    let timerInterval = null;
-    let timeLeft = GAME_DURATION;
-    let flippedCards = [];
-    let matchedPairs = 0;
-    let isLocked = false;
-    let gameActive = false;
-    let lastWon = false;
-    let customWinImage = null;
-    let customLoseImage = null;
-
-    // Elements
+    // DOM Elements
     const sceneShop = document.getElementById('scene-shop');
     const sceneGame = document.getElementById('scene-game');
     const sceneResult = document.getElementById('scene-result');
@@ -803,7 +674,6 @@
     const timerPill = document.getElementById('timer-pill');
     const timerValue = document.getElementById('timer-value');
     const resultIllustration = document.getElementById('result-illustration');
-    const resultCard = document.getElementById('result-card');
     const confettiLayer = document.getElementById('confetti-layer');
     const rewardUploadInput = document.getElementById('reward-upload-input');
     const btnHome = document.getElementById('btn-home');
@@ -813,9 +683,109 @@
     const iconSoundOff = document.getElementById('icon-sound-off');
     const btnResultHome = document.getElementById('btn-result-home');
     const btnResultReplay = document.getElementById('btn-result-replay');
-    // Alternating Checkerboard Card Back Designs (4x4 grid)
-    // Even pattern: Light Purple (#D5C8E3) with delicate SILVER lines (#E8ECF0 / #C0C7D0)
-    // Odd pattern:  Warm White (#FDFBF8) with delicate GOLD lines (#C9A85C / #D8BA70)
+
+    // Game & Audio State (single declarations in scope)
+    let audioCtx = null;
+    let soundEnabled = true;
+    let cards = [];
+    let flippedIndices = [];
+    let matchedCount = 0;
+    let isLocked = false;
+    let timeLeft = GAME_DURATION;
+    let timerInterval = null;
+    let isEnteringDoor = false;
+    let lastWon = false;
+    let customWinImage = null;
+    let customLoseImage = null;
+
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            audioCtx = new AudioCtx();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      } catch (err) {
+        console.warn('Audio initialization skipped:', err);
+      }
+    }
+
+    function playTone(freq, duration, delay = 0, type = 'sine', volume = 0.1) {
+      if (!soundEnabled || !audioCtx) return;
+      try {
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.03);
+      } catch (err) {
+        console.warn('Tone playback error:', err);
+      }
+    }
+
+    function playDoorbellChime() {
+      initAudio();
+      playTone(1318.5, 0.55, 0, 'sine', 0.13);
+      playTone(1760, 0.65, 0.14, 'sine', 0.12);
+    }
+
+    function playFlipSound() {
+      initAudio();
+      playTone(540, 0.11, 0, 'triangle', 0.07);
+    }
+
+    function playMatchSound() {
+      initAudio();
+      playTone(659.25, 0.25, 0, 'sine', 0.1);
+      playTone(880, 0.35, 0.09, 'sine', 0.11);
+    }
+
+    function playWinSound() {
+      initAudio();
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+        playTone(freq, 0.42, idx * 0.11, 'sine', 0.11);
+      });
+    }
+
+    function playLoseSound() {
+      initAudio();
+      [440, 392, 349.23].forEach((freq, idx) => {
+        playTone(freq, 0.38, idx * 0.16, 'triangle', 0.09);
+      });
+    }
+
+    function updateSoundIcon() {
+      if (soundEnabled) {
+        iconSoundOn.classList.remove('hidden');
+        iconSoundOff.classList.add('hidden');
+      } else {
+        iconSoundOn.classList.add('hidden');
+        iconSoundOff.classList.remove('hidden');
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) {
+        initAudio();
+      }
+      updateSoundIcon();
+    }
+
+    // Alternating 4x4 Checkerboard Card Back
     function createCardBackHTML(index) {
       const row = Math.floor(index / 4);
       const col = index % 4;
@@ -823,11 +793,10 @@
 
       if (isPurpleSilver) {
         return `
-          <div class="card-face card-back" style="background-color: #D5C8E3; border-color: #C0C7D0;">
+          <div class="card-face card-back" style="background-color: #D5C8E3; border: 2px solid #C0C7D0;">
             <svg viewBox="0 0 80 80" class="w-full h-full">
               <rect x="7" y="7" width="66" height="66" rx="11" fill="none" stroke="#E8ECF0" stroke-width="1.8"/>
               <rect x="12" y="12" width="56" height="56" rx="8" fill="none" stroke="#C0C7D0" stroke-width="1.2" stroke-dasharray="3 3"/>
-              <!-- Minimalist geometric sparkle motif -->
               <path d="M40 24 L43 37 L56 40 L43 43 L40 56 L37 43 L24 40 L37 37 Z" fill="none" stroke="#E8ECF0" stroke-width="1.7" stroke-linejoin="round"/>
               <circle cx="40" cy="40" r="2.8" fill="#E8ECF0"/>
               <circle cx="20" cy="20" r="1.8" fill="#C0C7D0"/>
@@ -839,106 +808,41 @@
         `;
       } else {
         return `
-          <div class="card-face card-back" style="background-color: #FDFBF8; border-color: #C9A85C;">
+          <div class="card-face card-back" style="background-color: #FDFBF8; border: 2px solid #D8BA70;">
             <svg viewBox="0 0 80 80" class="w-full h-full">
-              <rect x="7" y="7" width="66" height="66" rx="11" fill="none" stroke="#C9A85C" stroke-width="1.8"/>
-              <rect x="12" y="12" width="56" height="56" rx="8" fill="none" stroke="#D8BA70" stroke-width="1.2" stroke-dasharray="3 3"/>
-              <!-- Minimalist geometric diamond/sparkle motif -->
-              <path d="M40 24 L43 37 L56 40 L43 43 L40 56 L37 43 L24 40 L37 37 Z" fill="none" stroke="#C9A85C" stroke-width="1.7" stroke-linejoin="round"/>
-              <circle cx="40" cy="40" r="2.8" fill="#D8BA70"/>
-              <circle cx="20" cy="20" r="1.8" fill="#D8BA70"/>
-              <circle cx="60" cy="20" r="1.8" fill="#D8BA70"/>
-              <circle cx="20" cy="60" r="1.8" fill="#D8BA70"/>
-              <circle cx="60" cy="60" r="1.8" fill="#D8BA70"/>
+              <rect x="7" y="7" width="66" height="66" rx="11" fill="none" stroke="#C9A85C" stroke-width="1.7"/>
+              <rect x="12" y="12" width="56" height="56" rx="8" fill="none" stroke="#D8BA70" stroke-width="1.1" stroke-dasharray="3 3"/>
+              <path d="M40 24 L43 37 L56 40 L43 43 L40 56 L37 43 L24 40 L37 37 Z" fill="none" stroke="#C9A85C" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="40" cy="40" r="2.6" fill="#C9A85C"/>
+              <circle cx="20" cy="20" r="1.7" fill="#D8BA70"/>
+              <circle cx="60" cy="20" r="1.7" fill="#D8BA70"/>
+              <circle cx="20" cy="60" r="1.7" fill="#D8BA70"/>
+              <circle cx="60" cy="60" r="1.7" fill="#D8BA70"/>
             </svg>
           </div>
         `;
       }
     }
 
-    function playTone(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
-      if (!soundEnabled) return;
-      initAudio();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime + delay;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + duration + 0.02);
-    }
-
-    function playDoorbellChime() {
-      playTone(1318.5, 0.9, 'sine', 0.14, 0);
-      playTone(2637, 0.5, 'sine', 0.04, 0);
-      playTone(1046.5, 1.1, 'sine', 0.13, 0.24);
-      playTone(2093, 0.6, 'sine', 0.04, 0.24);
-    }
-
-    function playFlipSound() {
-      playTone(460, 0.08, 'triangle', 0.07, 0);
-    }
-
-    function playMatchSound() {
-      playTone(587.33, 0.25, 'sine', 0.11, 0);
-      playTone(880, 0.35, 'sine', 0.11, 0.09);
-    }
-
-    function playMismatchSound() {
-      playTone(260, 0.16, 'sine', 0.06, 0);
-      playTone(220, 0.2, 'sine', 0.06, 0.08);
-    }
-
-    function playWinSound() {
-      playTone(523.25, 0.4, 'sine', 0.12, 0);
-      playTone(659.25, 0.4, 'sine', 0.12, 0.12);
-      playTone(783.99, 0.45, 'sine', 0.12, 0.24);
-      playTone(1046.5, 0.8, 'sine', 0.14, 0.36);
-    }
-
-    function playLoseSound() {
-      playTone(392, 0.35, 'sine', 0.1, 0);
-      playTone(349.23, 0.35, 'sine', 0.1, 0.18);
-      playTone(329.63, 0.55, 'sine', 0.1, 0.36);
-    }
-
-    // Card Back Pattern: Light Purple (#E6DDF0 / #D8CCE5), White & Delicate Gold (#C8A96A)
-    function createCardBackHTML(index) {
-      const tint = index % 2 === 0 ? '#E6DDF0' : '#D8CCE5';
+    function createCardFrontHTML(sweetIndex) {
+      const customUrl = CUSTOM_IMAGES[sweetIndex];
+      if (customUrl && typeof customUrl === 'string' && customUrl.trim() !== '') {
+        return `
+          <div class="card-face card-front">
+            <img src="${customUrl}" alt="Sweet" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="w-full h-full items-center justify-center" style="display:none;">${SVG_SWEETS[sweetIndex]}</div>
+          </div>
+        `;
+      }
       return `
-        <div class="card-face card-back">
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect x="4" y="4" width="72" height="72" rx="11" fill="${tint}" fill-opacity="0.72" stroke="#C8A96A" stroke-width="1.2"/>
-            <rect x="9" y="9" width="62" height="62" rx="7" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.9"/>
-            <!-- Delicate gold diamond center -->
-            <polygon points="40,18 60,40 40,62 20,40" fill="#FFFFFF" fill-opacity="0.75" stroke="#C8A96A" stroke-width="1.2" stroke-linejoin="round"/>
-            <polygon points="40,26 51,40 40,54 29,40" fill="none" stroke="#C8A96A" stroke-width="0.9" stroke-linejoin="round"/>
-            <circle cx="40" cy="40" r="2.2" fill="#C8A96A"/>
-            <!-- Corner gold accents -->
-            <circle cx="14" cy="14" r="1.4" fill="#C8A96A"/>
-            <circle cx="66" cy="14" r="1.4" fill="#C8A96A"/>
-            <circle cx="14" cy="66" r="1.4" fill="#C8A96A"/>
-            <circle cx="66" cy="66" r="1.4" fill="#C8A96A"/>
-          </svg>
+        <div class="card-face card-front">
+          ${SVG_SWEETS[sweetIndex]}
         </div>
       `;
     }
 
-    function getFrontContent(pairId) {
-      if (Array.isArray(CUSTOM_IMAGES) && CUSTOM_IMAGES.length >= 8 && CUSTOM_IMAGES[pairId]) {
-        return `<img src="${CUSTOM_IMAGES[pairId]}" alt="" draggable="false" />`;
-      }
-      return SVG_SWEETS[pairId];
-    }
-
-    function shuffle(arr) {
-      const copy = [...arr];
+    function shuffleArray(arr) {
+      const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
@@ -947,14 +851,14 @@
     }
 
     function stopTimer() {
-      if (timerInterval) {
+      if (timerInterval !== null) {
         clearInterval(timerInterval);
         timerInterval = null;
       }
     }
 
-    function updateTimerUI() {
-      timerValue.textContent = timeLeft;
+    function updateTimerDisplay() {
+      timerValue.textContent = String(timeLeft);
       if (timeLeft <= 10 && timeLeft > 0) {
         timerPill.classList.add('timer-urgent');
       } else {
@@ -965,302 +869,291 @@
     function startTimer() {
       stopTimer();
       timeLeft = GAME_DURATION;
-      updateTimerUI();
+      updateTimerDisplay();
+
       timerInterval = setInterval(() => {
-        if (!gameActive) return;
-        timeLeft--;
-        updateTimerUI();
+        timeLeft -= 1;
+        updateTimerDisplay();
         if (timeLeft <= 0) {
           stopTimer();
-          endGame(false);
+          finishGame(false);
         }
       }, 1000);
     }
 
-    function buildBoard() {
-      cardGrid.innerHTML = '';
-      flippedCards = [];
-      matchedPairs = 0;
-      isLocked = false;
-      gameActive = true;
-
-      const deck = shuffle([0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]);
-
-      deck.forEach((pairId, idx) => {
-        const slot = document.createElement('div');
-        slot.className = 'card-slot';
-        slot.dataset.pairId = String(pairId);
-
-        slot.innerHTML = `
-          <div class="card-inner">
-            ${createCardBackHTML(idx)}
-            <div class="card-face card-front">
-              ${getFrontContent(pairId)}
-            </div>
-          </div>
-        `;
-
-        slot.addEventListener('click', () => handleCardClick(slot));
-        cardGrid.appendChild(slot);
-      });
-
-      startTimer();
-    }
-
-    function handleCardClick(cardEl) {
-      if (!gameActive || isLocked) return;
-      if (cardEl.classList.contains('flipped') || cardEl.classList.contains('matched')) return;
-
-      playFlipSound();
-      cardEl.classList.add('flipped');
-      flippedCards.push(cardEl);
-
-      if (flippedCards.length === 2) {
-        isLocked = true;
-        const [first, second] = flippedCards;
-        const isMatch = first.dataset.pairId === second.dataset.pairId;
-
-        if (isMatch) {
-          setTimeout(() => {
-            playMatchSound();
-            first.classList.add('matched');
-            second.classList.add('matched');
-            flippedCards = [];
-            isLocked = false;
-            matchedPairs++;
-
-            if (matchedPairs === 8) {
-              stopTimer();
-              setTimeout(() => endGame(true), 450);
-            }
-          }, 280);
-        } else {
-          setTimeout(() => {
-            playMismatchSound();
-            first.classList.remove('flipped');
-            second.classList.remove('flipped');
-            flippedCards = [];
-            isLocked = false;
-          }, 720);
-        }
-      }
-    }
-
-    function spawnConfetti() {
+    function renderConfetti() {
       confettiLayer.innerHTML = '';
-      const colors = ['#7D3E4D', '#914B5B', '#C9BDD6', '#D8BA70', '#EFE3C8'];
-      for (let i = 0; i < 20; i++) {
+      const colors = ['#D8B4B4', '#C9BDD6', '#C9A85C', '#C99D88', '#7D3E4D', '#EFE3C8'];
+      for (let i = 0; i < 22; i++) {
         const dot = document.createElement('span');
+        const size = 5 + (i % 4) * 2;
         dot.className = 'confetti-dot';
-        const size = 5 + Math.random() * 6;
         dot.style.width = `${size}px`;
         dot.style.height = `${size}px`;
-        dot.style.left = `${Math.random() * 96}%`;
+        dot.style.left = `${(i * 4.5 + 3) % 94}%`;
+        dot.style.top = `${-10 - (i % 5) * 14}px`;
         dot.style.backgroundColor = colors[i % colors.length];
-        dot.style.animationDuration = `${2.2 + Math.random() * 1.8}s`;
-        dot.style.animationDelay = `${Math.random() * 1.4}s`;
+        dot.style.animationDuration = `${2.4 + (i % 5) * 0.45}s`;
+        dot.style.animationDelay = `${(i % 6) * 0.25}s`;
         confettiLayer.appendChild(dot);
       }
     }
 
+    // Win illustration: Mille crepe cake + mug of hot coffee with animated rising steam
+    function getWinSVG() {
+      return `
+        <svg viewBox="0 0 240 175" class="w-full max-w-[230px] h-auto">
+          <ellipse cx="120" cy="154" rx="92" ry="12" fill="#EFE3C8"/>
+
+          <!-- Left: Slice of Mille Crepe Cake -->
+          <g transform="translate(22, 48)">
+            <ellipse cx="48" cy="96" rx="40" ry="7" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.8"/>
+            <path d="M16 90 L80 90 L80 34 L16 54 Z" fill="#FDFBF8" stroke="#4A423D" stroke-width="2.2" stroke-linejoin="round"/>
+            <line x1="16" y1="81" x2="80" y2="75" stroke="#C99D88" stroke-width="2.2"/>
+            <line x1="16" y1="73" x2="80" y2="65" stroke="#EFE3C8" stroke-width="2.2"/>
+            <line x1="16" y1="65" x2="80" y2="55" stroke="#D8B4B4" stroke-width="2.2"/>
+            <line x1="16" y1="58" x2="80" y2="45" stroke="#C99D88" stroke-width="2"/>
+            <path d="M16 54 L80 34" stroke="#FAF7F2" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="58" cy="27" r="6.5" fill="#914B5B" stroke="#4A423D" stroke-width="1.8"/>
+            <path d="M55 20 L58 15 L62 20" fill="none" stroke="#B8A8CA" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- Right: Mug of Hot Coffee + Rising White Steam -->
+          <g transform="translate(128, 22)">
+            <!-- Rising steam curls -->
+            <path class="steam-1" d="M28 52 Q22 40 29 28 Q35 18 28 8" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+            <path class="steam-2" d="M40 54 Q47 41 39 29 Q33 19 41 8" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+            <path class="steam-3" d="M51 52 Q45 41 52 30 Q57 21 51 12" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+
+            <!-- Saucer -->
+            <ellipse cx="40" cy="128" rx="34" ry="6.5" fill="#FAF7F2" stroke="#4A423D" stroke-width="2"/>
+
+            <!-- Mug Handle -->
+            <path d="M64 76 C78 76 78 108 64 108" fill="none" stroke="#4A423D" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M64 80 C74 80 74 104 64 104" fill="none" stroke="#C9BDD6" stroke-width="4.5" stroke-linecap="round"/>
+
+            <!-- Mug Body -->
+            <path d="M16 70 H64 V112 C64 122 16 122 16 112 Z" fill="#C9BDD6" stroke="#4A423D" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Coffee surface -->
+            <ellipse cx="40" cy="70" rx="24" ry="5.5" fill="#6E5046" stroke="#4A423D" stroke-width="1.8"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    // Lose illustration: Ribbon-tied handmade candy + colorful konpeito stars
+    function getLoseSVG() {
+      return `
+        <svg viewBox="0 0 240 175" class="w-full max-w-[230px] h-auto">
+          <ellipse cx="120" cy="154" rx="88" ry="11" fill="#EFE3C8"/>
+
+          <!-- Floating Konpeito Stars -->
+          <g class="float-slow-1">
+            <polygon points="46,38 49,45 57,45 51,50 53,58 46,53 39,58 41,50 35,45 43,45" fill="#D8B4B4" stroke="#4A423D" stroke-width="1.4" stroke-linejoin="round"/>
+          </g>
+          <g class="float-slow-2">
+            <polygon points="188,42 190.5,48 197,48 192,52 194,58.5 188,54.5 182,58.5 184,52 179,48 185.5,48" fill="#C9BDD6" stroke="#4A423D" stroke-width="1.4" stroke-linejoin="round"/>
+          </g>
+          <g class="float-slow-3">
+            <polygon points="62,126 64,131 70,131 65.5,134.5 67,140 62,136.5 57,140 58.5,134.5 54,131 60,131" fill="#C9A85C" stroke="#4A423D" stroke-width="1.3" stroke-linejoin="round"/>
+          </g>
+          <g class="float-slow-1">
+            <polygon points="182,122 184,127 190,127 185.5,130.5 187,136 182,132.5 177,136 178.5,130.5 174,127 180,127" fill="#C99D88" stroke="#4A423D" stroke-width="1.3" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Center Ribbon-Tied Handmade Candy -->
+          <g transform="translate(52, 56)">
+            <!-- Left twisted wrapper tail -->
+            <path d="M22 34 L4 22 L8 38 L2 52 L22 44 Z" fill="#EFE3C8" stroke="#4A423D" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Right twisted wrapper tail -->
+            <path d="M114 34 L132 22 L128 38 L134 52 L114 44 Z" fill="#EFE3C8" stroke="#4A423D" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Candy cylinder body -->
+            <rect x="22" y="20" width="92" height="38" rx="18" fill="#FAF7F2" stroke="#4A423D" stroke-width="2.2"/>
+            <!-- Subtle candy stripe -->
+            <path d="M38 22 L30 56 M54 21 L46 57" stroke="#D8B4B4" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+
+            <!-- Center Ribbon Bow -->
+            <path d="M68 39 L52 26 C46 24 44 34 50 39 C44 44 46 54 52 52 Z" fill="#914B5B" stroke="#4A423D" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M68 39 L84 26 C90 24 92 34 86 39 C92 44 90 54 84 52 Z" fill="#914B5B" stroke="#4A423D" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Ribbon tails -->
+            <path d="M65 44 L58 64 L65 60 L70 66 L71 44" fill="#7D3E4D" stroke="#4A423D" stroke-width="1.7" stroke-linejoin="round"/>
+            <!-- Ribbon knot -->
+            <rect x="63" y="34" width="10" height="10" rx="3" fill="#C9A85C" stroke="#4A423D" stroke-width="1.7"/>
+          </g>
+        </svg>
+      `;
+    }
+
     function renderRewardIllustration(won) {
-      const customSrc = won ? customWinImage : customLoseImage;
-      if (customSrc) {
+      lastWon = won;
+      const customImg = won ? customWinImage : customLoseImage;
+      if (customImg) {
         resultIllustration.innerHTML = `
-          <img src="${customSrc}" alt="" class="max-h-[200px] w-auto rounded-2xl border-2 border-[#4A423D] shadow-sm object-contain" />
+          <div class="w-44 h-44 rounded-3xl overflow-hidden border-2 border-[#4A423D] bg-white flex items-center justify-center shadow-sm">
+            <img src="${customImg}" alt="Reward" class="w-full h-full object-cover" />
+          </div>
         `;
       } else {
-        resultIllustration.innerHTML = won ? WIN_SVG : LOSE_SVG;
+        resultIllustration.innerHTML = won ? getWinSVG() : getLoseSVG();
+      }
+
+      if (won) {
+        confettiLayer.style.display = 'block';
+        renderConfetti();
+      } else {
+        confettiLayer.style.display = 'none';
+        confettiLayer.innerHTML = '';
       }
     }
 
-    function endGame(won) {
-      gameActive = false;
-      lastWon = won;
-      confettiLayer.innerHTML = '';
+    function buildBoard() {
+      const pairIndices = [0, 1, 2, 3, 4, 5, 6, 7];
+      const deck = shuffleArray([...pairIndices, ...pairIndices]);
 
+      cards = deck.map((sweetId, index) => ({
+        index,
+        sweetId,
+        matched: false,
+        flipped: false
+      }));
+
+      flippedIndices = [];
+      matchedCount = 0;
+      isLocked = false;
+      cardGrid.innerHTML = '';
+
+      cards.forEach((cardItem) => {
+        const slot = document.createElement('div');
+        slot.className = 'card-slot';
+        slot.dataset.index = String(cardItem.index);
+
+        const inner = document.createElement('div');
+        inner.className = 'card-inner';
+        inner.innerHTML = createCardBackHTML(cardItem.index) + createCardFrontHTML(cardItem.sweetId);
+
+        inner.addEventListener('click', () => handleCardClick(cardItem.index));
+        slot.appendChild(inner);
+        cardGrid.appendChild(slot);
+      });
+    }
+
+    function handleCardClick(index) {
+      if (isLocked) return;
+      const card = cards[index];
+      if (!card || card.flipped || card.matched) return;
+      if (flippedIndices.includes(index)) return;
+
+      playFlipSound();
+      card.flipped = true;
+      const slotEl = cardGrid.children[index];
+      if (slotEl) slotEl.classList.add('flipped');
+      flippedIndices.push(index);
+
+      if (flippedIndices.length === 2) {
+        isLocked = true;
+        const [firstIdx, secondIdx] = flippedIndices;
+        const firstCard = cards[firstIdx];
+        const secondCard = cards[secondIdx];
+
+        if (firstCard.sweetId === secondCard.sweetId) {
+          setTimeout(() => {
+            firstCard.matched = true;
+            secondCard.matched = true;
+            const el1 = cardGrid.children[firstIdx];
+            const el2 = cardGrid.children[secondIdx];
+            if (el1) el1.classList.add('matched');
+            if (el2) el2.classList.add('matched');
+
+            playMatchSound();
+            matchedCount += 1;
+            flippedIndices = [];
+            isLocked = false;
+
+            if (matchedCount === 8) {
+              stopTimer();
+              setTimeout(() => finishGame(true), 450);
+            }
+          }, 260);
+        } else {
+          setTimeout(() => {
+            firstCard.flipped = false;
+            secondCard.flipped = false;
+            const el1 = cardGrid.children[firstIdx];
+            const el2 = cardGrid.children[secondIdx];
+            if (el1) el1.classList.remove('flipped');
+            if (el2) el2.classList.remove('flipped');
+
+            flippedIndices = [];
+            isLocked = false;
+          }, 700);
+        }
+      }
+    }
+
+    function finishGame(won) {
+      stopTimer();
+      isLocked = true;
+      renderRewardIllustration(won);
       if (won) {
         playWinSound();
-        spawnConfetti();
       } else {
         playLoseSound();
       }
-      renderRewardIllustration(won);
-
       sceneResult.classList.remove('scene-hidden');
-      resultCard.classList.remove('result-modal-enter');
-      void resultCard.offsetWidth; // trigger reflow
-      resultCard.classList.add('result-modal-enter');
+      const cardEl = document.getElementById('result-card');
+      if (cardEl) {
+        cardEl.classList.remove('result-modal-enter');
+        void cardEl.offsetWidth;
+        cardEl.classList.add('result-modal-enter');
+      }
     }
 
-    // Handle direct image upload for Win/Lose frame
-    rewardUploadInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        if (lastOutcomeWon) {
-          customWinImage = ev.target.result;
-        } else {
-          customLoseImage = ev.target.result;
-        }
-        renderRewardIllustration(lastOutcomeWon);
-      };
-      reader.readAsDataURL(file);
-      rewardUploadInput.value = '';
-    });
-
-let bakeryAudioCtx = null;
-
-function initAudio() {
-  if (!bakeryAudioCtx) {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (AudioCtx) {
-      bakeryAudioCtx = new AudioCtx();
-    }
-  }
-  if (bakeryAudioCtx && bakeryAudioCtx.state === 'suspended') {
-    bakeryAudioCtx.resume().catch(() => {});
-  }
-}
-
-function playDoorbellChime() {
-  initAudio();
-  if (!bakeryAudioCtx) return;
-  if (typeof soundEnabled !== 'undefined' && !soundEnabled) return;
-
-  const now = bakeryAudioCtx.currentTime;
-  [1318.5, 1760].forEach((freq, idx) => {
-    const osc = bakeryAudioCtx.createOscillator();
-    const gain = bakeryAudioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-
-    gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
-    gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.14 + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.55);
-
-    osc.connect(gain);
-    gain.connect(bakeryAudioCtx.destination);
-    osc.start(now + idx * 0.14);
-    osc.stop(now + idx * 0.14 + 0.58);
-  });
-}
-    
     function enterGame() {
+      if (isEnteringDoor) return;
+      isEnteringDoor = true;
+
       initAudio();
       playDoorbellChime();
 
-      doorbell.classList.remove('bell-ringing');
-      void doorbell.offsetWidth;
-      doorbell.classList.add('bell-ringing');
-      sceneShop.classList.add('door-open');
+      if (doorbell) {
+        doorbell.classList.remove('bell-ringing');
+        void doorbell.offsetWidth;
+        doorbell.classList.add('bell-ringing');
+      }
+
+      if (doorTrigger) {
+        doorTrigger.classList.add('door-open');
+      }
 
       setTimeout(() => {
-        sceneShop.classList.add('scene-bg-blur');
+        sceneShop.classList.add('scene-hidden');
+        sceneResult.classList.add('scene-hidden');
         sceneGame.classList.remove('scene-hidden');
         buildBoard();
-      }, 520);
+        startTimer();
+        isEnteringDoor = false;
+      }, 680);
     }
 
     function goHome() {
       stopTimer();
-      gameActive = false;
       sceneResult.classList.add('scene-hidden');
       sceneGame.classList.add('scene-hidden');
-      sceneShop.classList.remove('scene-bg-blur');
-      setTimeout(() => {
-        sceneShop.classList.remove('door-open');
-      }, 250);
+      sceneShop.classList.remove('scene-hidden');
+      if (doorTrigger) {
+        doorTrigger.classList.remove('door-open');
+      }
+      isEnteringDoor = false;
     }
 
     function restartGame() {
+      stopTimer();
       sceneResult.classList.add('scene-hidden');
+      sceneGame.classList.remove('scene-hidden');
       buildBoard();
+      startTimer();
     }
 
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      iconSoundOn.classList.toggle('hidden', !soundEnabled);
-      iconSoundOff.classList.toggle('hidden', soundEnabled);
-    }
-
-function initAudio() {
-  if (!audioCtx) {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (AudioContextClass) {
-      audioCtx = new AudioContextClass();
-    }
-  }
-  if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume().catch(() => {});
-  }
-}
-
-function playBell() {
-  initAudio();
-  if (!soundEnabled || !audioCtx) return;
-
-  const now = audioCtx.currentTime;
-  [1318.5, 1760].forEach((freq, idx) => {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-
-    gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
-    gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.14 + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.55);
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now + idx * 0.14);
-    osc.stop(now + idx * 0.14 + 0.58);
-  });
-}
-
-function playFlip() {
-  initAudio();
-  if (!soundEnabled || !audioCtx) return;
-
-  const now = audioCtx.currentTime;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = 'triangle';
-  osc.frequency.setValueAtTime(520, now);
-  osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
-
-  gain.gain.setValueAtTime(0.08, now);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
-
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start(now);
-  osc.stop(now + 0.1);
-}
-
-function playMatch() {
-  initAudio();
-  if (!soundEnabled || !audioCtx) return;
-
-  const now = audioCtx.currentTime;
-  [659.25, 880].forEach((freq, idx) => {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now + idx * 0.09);
-
-    gain.gain.setValueAtTime(0.1, now + idx * 0.09);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.28);
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now + idx * 0.09);
-    osc.stop(now + idx * 0.09 + 0.3);
-  });
-}
-
-    
     // Event Listeners
     doorTrigger.addEventListener('click', enterGame);
     btnHome.addEventListener('click', goHome);
@@ -1284,6 +1177,8 @@ function playMatch() {
       reader.readAsDataURL(file);
       e.target.value = '';
     });
+
+    updateSoundIcon();
   </script>
 </body>
 </html>
