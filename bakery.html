@@ -293,4 +293,662 @@
     }
 
     .icon-btn:active {
-      transform: translate
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(74, 66, 61, 0.14);
+    }
+
+    /* Result card entrance */
+    @keyframes cardPopIn {
+      0% { transform: scale(0.86) translateY(16px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .result-modal-enter {
+      animation: cardPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+
+<body class="paper-texture">
+  <!-- Top-left link back to Food Court -->
+  <div class="top">
+    <a class="back-food-court" href="index.html">← Food Court</a>
+  </div>
+
+  <!-- SCENE 1: BAKERY SHOP ENTRANCE & DOORBELL -->
+  <div id="scene-shop" class="scene p-2 sm:p-4">
+    <div class="w-full max-w-4xl h-full max-h-[680px] flex items-center justify-center">
+      <svg id="bakery-svg" viewBox="0 0 800 520" class="w-full h-auto max-h-full drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft rounded background frame -->
+        <rect x="20" y="20" width="760" height="480" rx="28" fill="#FAF7F2" stroke="#4A423D" stroke-width="2" />
+
+        <!-- Wall lower wainscoting -->
+        <path d="M22 330 H778" stroke="#4A423D" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="22" y="331" width="756" height="108" fill="#EFE3C8" opacity="0.45"/>
+
+        <!-- Floor -->
+        <rect x="22" y="438" width="756" height="60" fill="#E6DDD0"/>
+        <path d="M22 438 H778" stroke="#4A423D" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Striped Awning Top -->
+        <g>
+          <path d="M22 48 Q22 22 48 22 H752 Q778 22 778 48 V78 H22 Z" fill="#D8B4B4" opacity="0.45"/>
+          <path d="M90 22 V78 M160 22 V78 M230 22 V78 M300 22 V78 M370 22 V78 M440 22 V78 M510 22 V78 M580 22 V78 M650 22 V78 M720 22 V78" stroke="#FAF7F2" stroke-width="18" opacity="0.55"/>
+          <path d="M22 78 Q56 102 90 78 Q124 102 158 78 Q192 102 226 78 Q260 102 294 78 Q328 102 362 78 Q396 102 430 78 Q464 102 498 78 Q532 102 566 78 Q600 102 634 78 Q668 102 702 78 Q740 102 778 78" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 78 Q56 102 90 78 Q124 102 158 78 Q192 102 226 78 Q260 102 294 78 Q328 102 362 78 Q396 102 430 78 Q464 102 498 78 Q532 102 566 78 Q600 102 634 78 Q668 102 702 78 Q740 102 778 78" fill="#D8B4B4" opacity="0.25"/>
+        </g>
+
+        <!-- LEFT: LOWER GLASS CAKE DISPLAY FRIDGE + 2 JARS ON TOP -->
+        <g id="cake-fridge">
+          <!-- Jar 1: Cookies -->
+          <g transform="translate(110, 178)">
+            <rect x="6" y="4" width="40" height="8" rx="3" fill="#C99D88" stroke="#4A423D" stroke-width="1.6"/>
+            <rect x="2" y="12" width="48" height="46" rx="10" fill="#FFFFFF" fill-opacity="0.55" stroke="#4A423D" stroke-width="1.8"/>
+            <circle cx="18" cy="44" r="9" fill="#C99D88" stroke="#4A423D" stroke-width="1.3"/>
+            <circle cx="34" cy="45" r="8.5" fill="#D5B18C" stroke="#4A423D" stroke-width="1.3"/>
+            <circle cx="24" cy="32" r="8" fill="#C99D88" stroke="#4A423D" stroke-width="1.3"/>
+            <circle cx="16" cy="42" r="1.2" fill="#4A423D"/>
+            <circle cx="21" cy="46" r="1.2" fill="#4A423D"/>
+            <circle cx="35" cy="43" r="1.2" fill="#4A423D"/>
+            <circle cx="23" cy="31" r="1.2" fill="#4A423D"/>
+          </g>
+
+          <!-- Jar 2: Coffee beans -->
+          <g transform="translate(182, 182)">
+            <rect x="6" y="4" width="38" height="8" rx="3" fill="#7D3E4D" stroke="#4A423D" stroke-width="1.6"/>
+            <rect x="2" y="12" width="46" height="42" rx="10" fill="#FFFFFF" fill-opacity="0.55" stroke="#4A423D" stroke-width="1.8"/>
+            <ellipse cx="16" cy="44" rx="6" ry="4" transform="rotate(-20 16 44)" fill="#6E5046" stroke="#4A423D" stroke-width="1.1"/>
+            <ellipse cx="32" cy="44" rx="6" ry="4" transform="rotate(15 32 44)" fill="#5C4038" stroke="#4A423D" stroke-width="1.1"/>
+            <ellipse cx="24" cy="36" rx="6" ry="4" transform="rotate(-10 24 36)" fill="#6E5046" stroke="#4A423D" stroke-width="1.1"/>
+            <ellipse cx="15" cy="33" rx="5.5" ry="3.8" transform="rotate(28 15 33)" fill="#5C4038" stroke="#4A423D" stroke-width="1.1"/>
+            <ellipse cx="34" cy="34" rx="5.5" ry="3.8" transform="rotate(-25 34 34)" fill="#6E5046" stroke="#4A423D" stroke-width="1.1"/>
+          </g>
+
+          <!-- Lower Fridge Body -->
+          <rect x="64" y="236" width="340" height="202" rx="18" fill="#F5F0E8" stroke="#4A423D" stroke-width="2"/>
+          <!-- Base Cabinet -->
+          <rect x="64" y="382" width="340" height="56" rx="6" fill="#7D3E4D" stroke="#4A423D" stroke-width="2"/>
+          <line x1="176" y1="382" x2="176" y2="438" stroke="#4A423D" stroke-width="1.6"/>
+          <line x1="290" y1="382" x2="290" y2="438" stroke="#4A423D" stroke-width="1.6"/>
+          <circle cx="160" cy="410" r="3" fill="#EFE3C8"/>
+          <circle cx="306" cy="410" r="3" fill="#EFE3C8"/>
+
+          <!-- Glass Display Interior -->
+          <rect x="78" y="248" width="312" height="122" rx="10" fill="#ECE8F2" opacity="0.7" stroke="#4A423D" stroke-width="1.6"/>
+          <line x1="78" y1="310" x2="390" y2="310" stroke="#4A423D" stroke-width="1.5"/>
+          <path d="M98 252 L145 252 L110 366 L86 366 Z" fill="#FFFFFF" opacity="0.45"/>
+          <path d="M300 252 L326 252 L292 366 L268 366 Z" fill="#FFFFFF" opacity="0.35"/>
+
+          <!-- Top Shelf: 3 cakes -->
+          <g transform="translate(96, 260)">
+            <ellipse cx="38" cy="44" rx="30" ry="4" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.4"/>
+            <rect x="14" y="20" width="48" height="24" rx="5" fill="#C9BDD6" stroke="#4A423D" stroke-width="1.5"/>
+            <path d="M14 23 Q22 31 30 24 Q38 32 46 24 Q54 31 62 23 V20 H14 Z" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.3" stroke-linejoin="round"/>
+            <circle cx="38" cy="17" r="4" fill="#7D3E4D" stroke="#4A423D" stroke-width="1.2"/>
+          </g>
+
+          <g transform="translate(184, 264)">
+            <ellipse cx="32" cy="40" rx="28" ry="4" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.4"/>
+            <path d="M10 38 L54 38 L54 16 L10 26 Z" fill="#EFE3C8" stroke="#4A423D" stroke-width="1.5" stroke-linejoin="round"/>
+            <line x1="10" y1="32" x2="54" y2="27" stroke="#C99D88" stroke-width="1.8"/>
+            <line x1="10" y1="28" x2="54" y2="22" stroke="#FAF7F2" stroke-width="1.8"/>
+            <circle cx="42" cy="15" r="3.5" fill="#D8B4B4" stroke="#4A423D" stroke-width="1.2"/>
+          </g>
+
+          <g transform="translate(274, 266)">
+            <ellipse cx="34" cy="38" rx="30" ry="4" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.4"/>
+            <path d="M10 26 L16 38 H52 L58 26 Z" fill="#C99D88" stroke="#4A423D" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 26 Q22 18 34 26 Q46 18 58 26 Z" fill="#7D3E4D" stroke="#4A423D" stroke-width="1.3"/>
+            <circle cx="24" cy="22" r="4" fill="#D8B4B4" stroke="#4A423D" stroke-width="1.2"/>
+            <circle cx="34" cy="19" r="4.5" fill="#C9BDD6" stroke="#4A423D" stroke-width="1.2"/>
+            <circle cx="44" cy="22" r="4" fill="#D8B4B4" stroke="#4A423D" stroke-width="1.2"/>
+          </g>
+
+          <!-- Bottom Shelf: 3 cakes -->
+          <g transform="translate(96, 322)">
+            <ellipse cx="32" cy="40" rx="28" ry="4" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.4"/>
+            <circle cx="32" cy="26" r="15" fill="#D8B4B4" stroke="#4A423D" stroke-width="1.5"/>
+            <circle cx="32" cy="26" r="10" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.3"/>
+            <path d="M32 21 C36 21 36 30 29 30 C25 30 25 23 30 23" fill="none" stroke="#914B5B" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+
+          <g transform="translate(184, 322)">
+            <ellipse cx="30" cy="40" rx="28" ry="4" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.4"/>
+            <rect x="12" y="16" width="36" height="24" rx="3" fill="#6E5046" stroke="#4A423D" stroke-width="1.5"/>
+            <rect x="12" y="16" width="36" height="6" rx="2" fill="#EFE3C8" stroke="#4A423D" stroke-width="1.2"/>
+            <circle cx="30" cy="12" r="4" fill="#D8BA70" stroke="#4A423D" stroke-width="1.2"/>
+          </g>
+
+          <g transform="translate(274, 322)">
+            <ellipse cx="34" cy="40" rx="28" ry="4" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.4"/>
+            <path d="M12 38 C12 12 56 12 56 38 Z" fill="#B8A8CA" stroke="#4A423D" stroke-width="1.5"/>
+            <path d="M12 34 H56" stroke="#FAF7F2" stroke-width="2.5"/>
+            <circle cx="34" cy="14" r="3.2" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.2"/>
+          </g>
+        </g>
+
+        <!-- CENTER: INTERACTIVE ORIGINAL SHOP DOOR & HANGING BRASS DOORBELL -->
+        <g id="door-trigger" class="door-trigger" role="button" aria-label="Enter bakery">
+          <rect class="door-glow" x="454" y="162" width="160" height="282" rx="18" fill="#EFE3C8" opacity="0.28"/>
+
+          <rect x="462" y="170" width="144" height="268" rx="14" fill="#EFE3C8" stroke="#4A423D" stroke-width="2.2"/>
+          <rect x="472" y="180" width="124" height="258" rx="8" fill="#FFF7EB"/>
+
+          <g class="door-panel">
+            <rect x="472" y="180" width="124" height="258" rx="8" fill="#7D3E4D" stroke="#4A423D" stroke-width="2"/>
+            <rect x="488" y="198" width="92" height="122" rx="8" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.8"/>
+            <line x1="534" y1="198" x2="534" y2="320" stroke="#4A423D" stroke-width="1.4"/>
+            <line x1="488" y1="259" x2="580" y2="259" stroke="#4A423D" stroke-width="1.4"/>
+            <rect x="488" y="340" width="92" height="78" rx="6" fill="none" stroke="#EFE3C8" stroke-width="1.6" opacity="0.7"/>
+            <rect x="576" y="294" width="6" height="28" rx="3" fill="#D5B16D" stroke="#4A423D" stroke-width="1.5"/>
+          </g>
+
+          <!-- Hanging Brass Doorbell -->
+          <g id="doorbell" class="bell-group">
+            <path d="M535 158 V178" stroke="#4A423D" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="535" cy="158" r="4" fill="#D5B16D" stroke="#4A423D" stroke-width="1.5"/>
+            <path d="M520 202 C520 182 550 182 550 202 L554 208 H516 Z" fill="#D5B16D" stroke="#4A423D" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="535" cy="210" r="3.8" fill="#4A423D"/>
+            <path d="M509 186 Q503 196 509 206" fill="none" stroke="#C99D88" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M561 186 Q567 196 561 206" fill="none" stroke="#C99D88" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- Subtle tap cue -->
+          <g transform="translate(534, 466)">
+            <circle r="16" fill="#C9BDD6" opacity="0.65" stroke="#4A423D" stroke-width="1.5"/>
+            <path d="M0 7 V-5 M-5 0 L0 -5 L5 0" fill="none" stroke="#4A423D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- SCENE 2: 4x4 MEMORY MATCHING GAME -->
+  <div id="scene-game" class="scene scene-hidden p-4 sm:p-6">
+    <div class="w-full max-w-[460px] flex flex-col items-center gap-4 sm:gap-5">
+
+      <!-- Icon-only Header -->
+      <div class="w-full flex items-center justify-between px-1">
+        <button id="btn-home" class="icon-btn w-11 h-11" aria-label="Home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/>
+            <path d="M3 21h18"/>
+            <circle cx="15" cy="12" r="1"/>
+          </svg>
+        </button>
+
+        <div id="timer-pill" class="flex items-center gap-2 px-5 py-2 rounded-full bg-[#FAF7F2] border-2 border-[#4A423D] shadow-[0_3px_0_rgba(74,66,61,0.12)] transition-colors">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 22h14"/>
+            <path d="M5 2h14"/>
+            <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/>
+            <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>
+          </svg>
+          <span id="timer-value" class="text-xl font-bold tabular-nums leading-none">45</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-sound" class="icon-btn w-11 h-11" aria-label="Sound">
+            <svg id="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <svg id="icon-sound-off" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/>
+              <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+          </button>
+
+          <button id="btn-restart" class="icon-btn w-11 h-11" aria-label="Restart">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4x4 Memory Card Grid -->
+      <div id="card-grid" class="w-full grid grid-cols-4 gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-3xl bg-[#F5F0E8]/70 border-2 border-[#4A423D]/20 backdrop-blur-[2px]">
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: WIN / LOSE RESULT OVERLAY -->
+  <div id="scene-result" class="scene scene-hidden bg-[#4A423D]/20 backdrop-blur-[3px] p-4 z-30">
+    <div id="result-card" class="relative overflow-hidden w-full max-w-sm rounded-[2rem] bg-[#FAF7F2] border-2 border-[#4A423D] shadow-[0_12px_30px_rgba(74,66,61,0.16)] p-6 sm:p-7 flex flex-col items-center gap-5">
+      <div id="confetti-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+      <div id="result-illustration" class="relative z-10 w-full flex items-center justify-center min-h-[190px]"></div>
+
+      <!-- Camera Upload Button for Custom Win/Lose Image -->
+      <div class="relative z-10 flex items-center justify-center">
+        <label class="icon-btn px-4 h-10 gap-2 text-xs font-medium tracking-wide bg-[#FAF7F2]">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span class="sr-only">Upload</span>
+          <input id="reward-upload-input" type="file" accept="image/*" class="hidden" />
+        </label>
+      </div>
+
+      <!-- Home & Replay Buttons -->
+      <div class="relative z-10 flex items-center justify-center gap-4">
+        <button id="btn-result-home" class="icon-btn w-12 h-12" aria-label="Home">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/>
+            <path d="M3 21h18"/>
+            <circle cx="15" cy="12" r="1"/>
+          </svg>
+        </button>
+
+        <button id="btn-result-replay" class="icon-btn w-14 h-14 bg-[#EFE3C8]" aria-label="Replay">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * EASY IMAGE SWAP:
+     * Add up to 8 image URLs/paths in CUSTOM_IMAGES to replace the built-in SVG sweets.
+     */
+    const CUSTOM_IMAGES = [
+      'images/33_Kinako.png',
+      'images/34_Zenzai.png',
+      'images/35_Chips.png',
+      'images/36_Mochi.png',
+      'images/37_Fruit_Tart.png',
+      'images/38_Tart.png',
+      'images/39_Kuri.png',
+      'images/40_Mikasa.png'
+    ];
+
+    const GAME_DURATION = 45;
+
+    // 8 Distinct Morandi Sweet / Wagashi SVG Illustrations (fallback if CUSTOM_IMAGES has fewer than 8)
+    const SVG_SWEETS = [
+      `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <ellipse cx="50" cy="76" rx="34" ry="8" fill="#E6DDD0"/>
+        <path d="M18 66 C18 32 82 32 82 66 C82 78 18 78 18 66 Z" fill="#FAF7F2" stroke="#4A423D" stroke-width="2.4"/>
+        <path d="M36 44 Q50 56 64 44" fill="none" stroke="#D8B4B4" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M38 42 C38 22 62 22 62 42 C62 50 38 50 38 42 Z" fill="#914B5B" stroke="#4A423D" stroke-width="2"/>
+        <path d="M44 26 L50 20 L56 26" fill="none" stroke="#B8A8CA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="46" cy="36" r="1.6" fill="#FAF7F2"/>
+        <circle cx="54" cy="34" r="1.6" fill="#FAF7F2"/>
+        <circle cx="50" cy="41" r="1.6" fill="#FAF7F2"/>
+      </svg>`,
+      `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <ellipse cx="50" cy="76" rx="34" ry="8" fill="#E6DDD0"/>
+        <ellipse cx="50" cy="56" rx="30" ry="20" fill="#D8B4B4" stroke="#4A423D" stroke-width="2.4"/>
+        <path d="M22 62 C26 42 74 42 78 62 C70 78 30 78 22 62 Z" fill="#7D3E4D" stroke="#4A423D" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M50 48 V72 M50 58 L38 64 M50 58 L62 64" stroke="#EFE3C8" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="50" cy="40" r="5" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.6"/>
+        <circle cx="50" cy="40" r="1.8" fill="#D8B4B4"/>
+      </svg>`,
+      `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <line x1="26" y1="78" x2="76" y2="24" stroke="#4A423D" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="66" cy="35" r="13" fill="#D8B4B4" stroke="#4A423D" stroke-width="2.2"/>
+        <circle cx="50" cy="52" r="13" fill="#FAF7F2" stroke="#4A423D" stroke-width="2.2"/>
+        <circle cx="34" cy="69" r="13" fill="#C9BDD6" stroke="#4A423D" stroke-width="2.2"/>
+      </svg>`,
+      `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <ellipse cx="50" cy="76" rx="34" ry="8" fill="#E6DDD0"/>
+        <circle cx="50" cy="52" r="26" fill="#C9BDD6" stroke="#4A423D" stroke-width="2.4"/>
+        <circle cx="50" cy="52" r="18" fill="#FAF7F2" stroke="#4A423D" stroke-width="2"/>
+        <path d="M50 42 C58 42 58 58 46 58 C38 58 38 46 48 46 C52 46 52 52 48 52" fill="none" stroke="#B8A8CA" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 42 C58 42 58 58 46 58 C38 58 38 46 48 46 C52 46 52 52 48 52" fill="none" stroke="#4A423D" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>`,
+      `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <ellipse cx="50" cy="78" rx="36" ry="7" fill="#E6DDD0"/>
+        <path d="M22 72 L78 72 L78 40 L22 54 Z" fill="#EFE3C8" stroke="#4A423D" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M22 62 L78 55" stroke="#FAF7F2" stroke-width="7"/>
+        <path d="M22 62 L78 55" stroke="#7D3E4D" stroke-width="2.5"/>
+        <path d="M22 54 L78 40" stroke="#FAF7F2" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="56" cy="34" r="9" fill="#914B5B" stroke="#4A423D" stroke-width="2"/>
+        <path d="M52 25 L56 20 L60 25" fill="none" stroke="#B8A8CA" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+      `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <ellipse cx="50" cy="77" rx="35" ry="7" fill="#E6DDD0"/>
+        <path d="M20 56 L28 74 H72 L80 56 Z" fill="#C99D88" stroke="#4A423D" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M20 56 Q35 45 50 56 Q65 45 80 56 Z" fill="#EFE3C8" stroke="#4A423D" stroke-width="1.8"/>
+        <circle cx="36" cy="49" r="6" fill="#D8B4B4" stroke="#4A423D" stroke-width="1.6"/>
+        <circle cx="50" cy="46" r="6.5" fill="#C9BDD6" stroke="#4A423D" stroke-width="1.6"/>
+        <circle cx="64" cy="49" r="6" fill="#7D3E4D" stroke="#4A423D" stroke-width="1.6"/>
+      </svg>`,
+      `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <ellipse cx="50" cy="78" rx="34" ry="7" fill="#E6DDD0"/>
+        <rect x="22" y="54" width="56" height="10" rx="5" fill="#C9BDD6" stroke="#4A423D" stroke-width="2.2"/>
+        <rect x="26" y="48" width="48" height="7" rx="3.5" fill="#FAF7F2" stroke="#4A423D" stroke-width="1.8"/>
+        <rect x="22" y="38" width="56" height="10" rx="5" fill="#C9BDD6" stroke="#4A423D" stroke-width="2.2"/>
+        <path d="M36 41 Q50 44 64 41" fill="none" stroke="#FAF7F2" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>`,
+      `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <ellipse cx="50" cy="78" rx="35" ry="7" fill="#E6DDD0"/>
+        <ellipse cx="50" cy="60" rx="30" ry="11" fill="#C99D88" stroke="#4A423D" stroke-width="2.3"/>
+        <ellipse cx="50" cy="54" rx="27" ry="7" fill="#7D3E4D" stroke="#4A423D" stroke-width="1.8"/>
+        <ellipse cx="50" cy="47" rx="30" ry="12" fill="#D5B18C" stroke="#4A423D" stroke-width="2.3"/>
+      </svg>`
+    ];
+
+    const SVG_WIN_ILLUSTRATION = `
+      <svg viewBox="0 0 180 180" class="w-44 h-44">
+        <ellipse cx="90" cy="148" rx="64" ry="12" fill="#E6DDD0"/>
+        <rect x="44" y="96" width="92" height="44" rx="10" fill="#D8B4B4" stroke="#4A423D" stroke-width="3"/>
+        <path d="M44 106 Q62 122 80 106 Q98 122 116 106 Q128 118 136 106 V96 H44 Z" fill="#FAF7F2" stroke="#4A423D" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="58" y="64" width="64" height="34" rx="8" fill="#C9BDD6" stroke="#4A423D" stroke-width="3"/>
+        <path d="M58 72 Q74 84 90 72 Q106 84 122 72 V64 H58 Z" fill="#FAF7F2" stroke="#4A423D" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="90" cy="54" r="10" fill="#7D3E4D" stroke="#4A423D" stroke-width="2.4"/>
+        <circle cx="66" cy="56" r="5" fill="#D8BA70" class="float-slow-1"/>
+        <circle cx="116" cy="52" r="4.5" fill="#D8BA70" class="float-slow-2"/>
+        <circle cx="38" cy="78" r="4" fill="#C9BDD6" class="float-slow-3"/>
+      </svg>
+    `;
+
+    const SVG_LOSE_ILLUSTRATION = `
+      <svg viewBox="0 0 180 180" class="w-44 h-44">
+        <path class="steam-1" d="M72 78 C66 64 78 52 72 38" fill="none" stroke="#C9BDD6" stroke-width="5" stroke-linecap="round"/>
+        <path class="steam-2" d="M90 74 C98 58 84 48 92 32" fill="none" stroke="#C9BDD6" stroke-width="5" stroke-linecap="round"/>
+        <path class="steam-3" d="M108 78 C104 66 114 54 108 42" fill="none" stroke="#C9BDD6" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="90" cy="146" rx="56" ry="11" fill="#E6DDD0"/>
+        <path d="M126 102 C148 102 148 128 124 128" fill="none" stroke="#4A423D" stroke-width="4" stroke-linecap="round"/>
+        <path d="M52 88 H128 L120 138 Q90 148 60 138 Z" fill="#FAF7F2" stroke="#4A423D" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="90" cy="88" rx="38" ry="8" fill="#EFE3C8" stroke="#4A423D" stroke-width="2.5"/>
+        <ellipse cx="90" cy="88" rx="28" ry="5" fill="#7D3E4D" opacity="0.7"/>
+      </svg>
+    `;
+
+    // State
+    let audioCtx = null;
+    let soundEnabled = true;
+    let flippedCards = [];
+    let matchedCount = 0;
+    let lockBoard = false;
+    let timerInterval = null;
+    let timeLeft = GAME_DURATION;
+    let customResultUploadUrl = null;
+
+    // Elements
+    const sceneShop = document.getElementById('scene-shop');
+    const sceneGame = document.getElementById('scene-game');
+    const sceneResult = document.getElementById('scene-result');
+    const doorTrigger = document.getElementById('door-trigger');
+    const doorbell = document.getElementById('doorbell');
+    const cardGrid = document.getElementById('card-grid');
+    const timerValue = document.getElementById('timer-value');
+    const timerPill = document.getElementById('timer-pill');
+    const resultIllustration = document.getElementById('result-illustration');
+    const confettiLayer = document.getElementById('confetti-layer');
+    const rewardUploadInput = document.getElementById('reward-upload-input');
+
+    // Web Audio Helper
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playTone(freq, duration = 0.16, type = 'sine', volume = 0.12) {
+      if (!soundEnabled) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playBellSound() {
+      playTone(880, 0.35, 'triangle', 0.12);
+      setTimeout(() => playTone(1174.66, 0.45, 'sine', 0.1), 110);
+    }
+
+    function playFlipSound() {
+      playTone(460, 0.08, 'sine', 0.08);
+    }
+
+    function playMatchSound() {
+      playTone(587.33, 0.18, 'triangle', 0.11);
+      setTimeout(() => playTone(880, 0.25, 'sine', 0.11), 90);
+    }
+
+    function playWinSound() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        setTimeout(() => playTone(f, 0.35, 'triangle', 0.12), idx * 120);
+      });
+    }
+
+    function playLoseSound() {
+      [392.0, 349.23, 311.13].forEach((f, idx) => {
+        setTimeout(() => playTone(f, 0.4, 'sine', 0.1), idx * 170);
+      });
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildDeck() {
+      const useCustom = Array.isArray(CUSTOM_IMAGES) && CUSTOM_IMAGES.length >= 8;
+      const items = Array.from({ length: 8 }, (_, id) => ({
+        id,
+        type: useCustom ? 'image' : 'svg',
+        content: useCustom ? CUSTOM_IMAGES[id] : SVG_SWEETS[id]
+      }));
+      return shuffle([...items, ...items]);
+    }
+
+    function renderBoard() {
+      cardGrid.innerHTML = '';
+      const deck = buildDeck();
+      deck.forEach((item, index) => {
+        const slot = document.createElement('div');
+        slot.className = 'card-slot';
+        slot.dataset.id = item.id;
+        slot.dataset.index = index;
+
+        const frontContent = item.type === 'image'
+          ? `<img src="${item.content}" alt="Sweet ${item.id + 1}" />`
+          : item.content;
+
+        slot.innerHTML = `
+          <div class="card-inner">
+            <div class="card-face card-back bg-[#D5C8E3] border-2 border-[#4A423D]">
+              <svg viewBox="0 0 60 60" class="w-3/5 h-3/5 opacity-60">
+                <circle cx="30" cy="30" r="18" fill="none" stroke="#FAF7F2" stroke-width="2.5" stroke-dasharray="4 4"/>
+                <circle cx="30" cy="30" r="6" fill="#FAF7F2"/>
+              </svg>
+            </div>
+            <div class="card-face card-front">
+              ${frontContent}
+            </div>
+          </div>
+        `;
+
+        slot.addEventListener('click', () => onCardClick(slot));
+        cardGrid.appendChild(slot);
+      });
+    }
+
+    function onCardClick(slot) {
+      if (lockBoard || slot.classList.contains('flipped') || slot.classList.contains('matched')) return;
+
+      playFlipSound();
+      slot.classList.add('flipped');
+      flippedCards.push(slot);
+
+      if (flippedCards.length === 2) {
+        lockBoard = true;
+        const [first, second] = flippedCards;
+        if (first.dataset.id === second.dataset.id) {
+          setTimeout(() => {
+            playMatchSound();
+            first.classList.add('matched');
+            second.classList.add('matched');
+            flippedCards = [];
+            lockBoard = false;
+            matchedCount++;
+            if (matchedCount === 8) {
+              stopTimer();
+              setTimeout(() => showResult(true), 450);
+            }
+          }, 360);
+        } else {
+          setTimeout(() => {
+            first.classList.remove('flipped');
+            second.classList.remove('flipped');
+            flippedCards = [];
+            lockBoard = false;
+          }, 760);
+        }
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      timeLeft = GAME_DURATION;
+      timerValue.textContent = timeLeft;
+      timerPill.classList.remove('timer-urgent');
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerValue.textContent = Math.max(0, timeLeft);
+        if (timeLeft <= 10 && timeLeft > 0) {
+          timerPill.classList.add('timer-urgent');
+        }
+        if (timeLeft <= 0) {
+          stopTimer();
+          showResult(false);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startGame() {
+      flippedCards = [];
+      matchedCount = 0;
+      lockBoard = false;
+      customResultUploadUrl = null;
+      sceneResult.classList.add('scene-hidden');
+      renderBoard();
+      startTimer();
+    }
+
+    function spawnConfetti() {
+      confettiLayer.innerHTML = '';
+      const colors = ['#D8B4B4', '#C9BDD6', '#EFE3C8', '#C9A85C', '#A8B8C0'];
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'confetti-dot';
+        const size = 6 + Math.random() * 6;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.animationDuration = `${2.2 + Math.random() * 2.2}s`;
+        dot.style.animationDelay = `${Math.random() * 1.5}s`;
+        confettiLayer.appendChild(dot);
+      }
+    }
+
+    function renderReward(isWin) {
+      if (customResultUploadUrl) {
+        resultIllustration.innerHTML = `<img src="${customResultUploadUrl}" alt="Result" class="max-h-44 w-auto rounded-2xl object-contain" />`;
+      } else {
+        resultIllustration.innerHTML = isWin ? SVG_WIN_ILLUSTRATION : SVG_LOSE_ILLUSTRATION;
+      }
+    }
+
+    function showResult(isWin) {
+      sceneResult.dataset.isWin = String(isWin);
+      renderReward(isWin);
+      if (isWin) {
+        playWinSound();
+        spawnConfetti();
+      } else {
+        playLoseSound();
+        confettiLayer.innerHTML = '';
+      }
+      sceneResult.classList.remove('scene-hidden');
+    }
+
+    // Event Listeners
+    doorTrigger.addEventListener('click', () => {
+      ensureAudio();
+      playBellSound();
+      doorbell.classList.remove('bell-ringing');
+      void doorbell.offsetWidth;
+      doorbell.classList.add('bell-ringing');
+
+      setTimeout(() => {
+        sceneShop.classList.add('scene-hidden');
+        sceneGame.classList.remove('scene-hidden');
+        startGame();
+      }, 650);
+    });
+
+    document.getElementById('btn-home').addEventListener('click', () => {
+      stopTimer();
+      sceneGame.classList.add('scene-hidden');
+      sceneResult.classList.add('scene-hidden');
+      sceneShop.classList.remove('scene-hidden');
+    });
+
+    document.getElementById('btn-result-home').addEventListener('click', () => {
+      stopTimer();
+      sceneResult.classList.add('scene-hidden');
+      sceneGame.classList.add('scene-hidden');
+      sceneShop.classList.remove('scene-hidden');
+    });
+
+    document.getElementById('btn-restart').addEventListener('click', startGame);
+    document.getElementById('btn-result-replay').addEventListener('click', startGame);
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+    });
+
+    rewardUploadInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        customResultUploadUrl = reader.result;
+        const isWin = sceneResult.dataset.isWin === 'true';
+        renderReward(isWin);
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
