@@ -29,10 +29,13 @@
     }
 
     /* Fixed universal selector (replaces invalid '-' selector) */
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
+
+    .door-panel {
+      transition: transform 0.85s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .door-open .door-panel {
+      transform: translateX(-86px);
     }
 
     html, body {
