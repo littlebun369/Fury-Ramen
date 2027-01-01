@@ -145,14 +145,32 @@
       transition: opacity 0.3s ease;
     }
 
-    .door-panel {
-      transform-origin: 472px 300px;
-      transition: transform 0.8s cubic-bezier(0.32, 0.72, 0, 1);
-    }
+   <!-- Door Frame -->
+<rect x="462" y="170" width="144" height="268" rx="14" fill="#EFE3C8" stroke="#4A423D" stroke-width="2.2"/>
+<!-- Clip area so sliding door stays inside the doorway -->
+<clipPath id="door-clip">
+  <rect x="472" y="180" width="124" height="258" rx="8"/>
+</clipPath>
 
-    .door-open .door-panel {
-      transform: perspective(600px) rotateY(-58deg);
-    }
+<!-- Inside warm shop light when opened -->
+<rect x="472" y="180" width="124" height="258" rx="8" fill="#FFF7EB"/>
+
+<!-- Sliding Glass Door Panel -->
+<g clip-path="url(#door-clip)">
+  <g class="door-panel">
+    <!-- Glass pane -->
+    <rect x="472" y="180" width="124" height="258" rx="8" fill="#E8F1F5" fill-opacity="0.58" stroke="#4A423D" stroke-width="2"/>
+    <!-- Subtle burgundy outer trim -->
+    <rect x="476" y="184" width="116" height="250" rx="6" fill="none" stroke="#7D3E4D" stroke-width="4" opacity="0.85"/>
+    <!-- Diagonal glass reflection streaks -->
+    <path d="M488 186 L532 186 L478 330 L478 260 Z" fill="#FFFFFF" opacity="0.45"/>
+    <path d="M554 186 L574 186 L496 420 L478 420 Z" fill="#FFFFFF" opacity="0.28"/>
+    <!-- Vertical slim metal frame divider -->
+    <line x1="534" y1="184" x2="534" y2="434" stroke="#4A423D" stroke-width="1.2" opacity="0.4"/>
+    <!-- Sliding handle bar -->
+    <rect x="572" y="286" width="5" height="44" rx="2.5" fill="#D5B16D" stroke="#4A423D" stroke-width="1.5"/>
+  </g>
+</g>
 
     /* 3D Memory Card Flip */
     .card-slot {
@@ -316,14 +334,6 @@
     .result-modal-enter {
       animation: cardPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-
-    .door-panel {
-  transition: transform 0.85s cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.door-open .door-panel {
-  transform: translateX(-86px);
-}
     
   </style>
 </head>
