@@ -109,6 +109,15 @@
       opacity: 0.55;
     }
 
+    .door-panel {
+      transform-origin: 472px 309px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .door-trigger:hover .door-panel {
+      transform: scaleX(0.95);
+    }
+
     @keyframes bellIdleSway {
       0%, 100% { transform: rotate(-4deg); }
       50% { transform: rotate(4deg); }
@@ -427,7 +436,7 @@
           </g>
         </g>
 
-        <!-- CENTER: INTERACTIVE ORIGINAL SHOP DOOR & HANGING BRASS DOORBELL -->
+        <!-- CENTER: INTERACTIVE ORIGINAL BURGUNDY SHOP DOOR & HANGING BRASS DOORBELL -->
         <g id="door-trigger" class="door-trigger" role="button" aria-label="Enter bakery">
           <rect class="door-glow" x="454" y="162" width="160" height="282" rx="18" fill="#EFE3C8" opacity="0.28"/>
 
@@ -463,9 +472,58 @@
     </div>
   </div>
 
-  <!-- SCENE 2: 4x4 MEMORY MATCHING GAME -->
+  <!-- SCENE 1.5: 3-CARD LEVEL SELECTOR -->
+  <div id="scene-levels" class="scene scene-hidden p-4 sm:p-6">
+    <div class="w-full max-w-2xl flex flex-col items-center gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 w-full">
+
+        <!-- Card 1: Entry (16 cards / 8 pairs / 45s) -->
+        <button type="button" data-level="entry" class="level-card group bg-[#FAF7F2] border-2 border-[#4A423D] rounded-3xl p-4 shadow-[0_6px_0_rgba(74,66,61,0.12)] hover:-translate-y-1 transition-transform flex flex-col items-center gap-3 cursor-pointer">
+          <div class="w-full aspect-square rounded-2xl bg-[#EFE3C8] border-2 border-[#4A423D]/20 overflow-hidden flex items-center justify-center">
+            <img id="level-img-entry" src="" alt="Entry" class="w-full h-full object-cover hidden" />
+            <span class="level-placeholder text-sm font-semibold text-[#7D3E4D]">Entry Image</span>
+          </div>
+          <div class="text-center">
+            <div class="font-bold text-base text-[#4A423D]">Entry</div>
+            <div class="text-xs text-[#8A7F78]">16 Cards · 45s</div>
+          </div>
+        </button>
+
+        <!-- Card 2: Intermediate (20 cards / 10 pairs / 60s) -->
+        <button type="button" data-level="intermediate" class="level-card group bg-[#FAF7F2] border-2 border-[#4A423D] rounded-3xl p-4 shadow-[0_6px_0_rgba(74,66,61,0.12)] hover:-translate-y-1 transition-transform flex flex-col items-center gap-3 cursor-pointer">
+          <div class="w-full aspect-square rounded-2xl bg-[#C9BDD6]/40 border-2 border-[#4A423D]/20 overflow-hidden flex items-center justify-center">
+            <img id="level-img-intermediate" src="" alt="Intermediate" class="w-full h-full object-cover hidden" />
+            <span class="level-placeholder text-sm font-semibold text-[#7D3E4D]">Intermediate Image</span>
+          </div>
+          <div class="text-center">
+            <div class="font-bold text-base text-[#4A423D]">Intermediate</div>
+            <div class="text-xs text-[#8A7F78]">20 Cards · 60s</div>
+          </div>
+        </button>
+
+        <!-- Card 3: Higher (24 cards / 12 pairs / 75s) -->
+        <button type="button" data-level="higher" class="level-card group bg-[#FAF7F2] border-2 border-[#4A423D] rounded-3xl p-4 shadow-[0_6px_0_rgba(74,66,61,0.12)] hover:-translate-y-1 transition-transform flex flex-col items-center gap-3 cursor-pointer">
+          <div class="w-full aspect-square rounded-2xl bg-[#D8B4B4]/40 border-2 border-[#4A423D]/20 overflow-hidden flex items-center justify-center">
+            <img id="level-img-higher" src="" alt="Higher" class="w-full h-full object-cover hidden" />
+            <span class="level-placeholder text-sm font-semibold text-[#7D3E4D]">Higher Image</span>
+          </div>
+          <div class="text-center">
+            <div class="font-bold text-base text-[#4A423D]">Higher</div>
+            <div class="text-xs text-[#8A7F78]">24 Cards · 75s</div>
+          </div>
+        </button>
+
+      </div>
+
+      <button id="btn-levels-back" type="button" class="icon-btn px-5 h-10 text-xs font-medium tracking-wide">
+        ← Back
+      </button>
+    </div>
+  </div>
+
+  <!-- SCENE 2: DYNAMIC MEMORY MATCHING GAME (4x4 / 5x4 / 6x4) -->
   <div id="scene-game" class="scene scene-hidden p-4 sm:p-6">
-    <div class="w-full max-w-[460px] flex flex-col items-center gap-4 sm:gap-5">
+    <div id="game-container" class="w-full max-w-[460px] flex flex-col items-center gap-4 sm:gap-5">
 
       <!-- Icon-only Header -->
       <div class="w-full flex items-center justify-between px-1">
@@ -510,7 +568,7 @@
         </div>
       </div>
 
-      <!-- 4x4 Memory Card Grid -->
+      <!-- Dynamic Memory Card Grid -->
       <div id="card-grid" class="w-full grid grid-cols-4 gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-3xl bg-[#F5F0E8]/70 border-2 border-[#4A423D]/20 backdrop-blur-[2px]">
       </div>
     </div>
@@ -518,12 +576,12 @@
 
   <!-- SCENE 3: WIN / LOSE RESULT OVERLAY -->
   <div id="scene-result" class="scene scene-hidden bg-[#4A423D]/20 backdrop-blur-[3px] p-4 z-30">
-    <div id="result-card" class="relative overflow-hidden w-full max-w-sm rounded-[2rem] bg-[#FAF7F2] border-2 border-[#4A423D] shadow-[0_12px_30px_rgba(74,66,61,0.16)] p-6 sm:p-7 flex flex-col items-center gap-5">
+    <div id="result-card" class="result-modal-enter relative overflow-hidden w-full max-w-sm rounded-[2rem] bg-[#FAF7F2] border-2 border-[#4A423D] shadow-[0_12px_30px_rgba(74,66,61,0.16)] p-6 sm:p-7 flex flex-col items-center gap-5">
       <div id="confetti-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
 
       <div id="result-illustration" class="relative z-10 w-full flex items-center justify-center min-h-[190px]"></div>
 
-      <!-- Camera Upload Button for Custom Win/Lose Image -->
+      <!-- Optional Camera Upload Button for Local Win/Lose Photo -->
       <div class="relative z-10 flex items-center justify-center">
         <label class="icon-btn px-4 h-10 gap-2 text-xs font-medium tracking-wide bg-[#FAF7F2]">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -558,7 +616,7 @@
   <script>
     /**
      * EASY IMAGE SWAP:
-     * Add up to 8 image URLs/paths in CUSTOM_IMAGES to replace the built-in SVG sweets.
+     * Pre-populated with your 8 main images for Entry (4x4 / 8 pairs).
      */
     const CUSTOM_IMAGES = [
       'images/33_Kinako.png',
@@ -571,9 +629,45 @@
       'images/40_Mikasa.png'
     ];
 
-    const GAME_DURATION = 45;
+    /**
+     * EXTRA IMAGE SLOTS for Intermediate (10 pairs) & Higher (12 pairs):
+     * Uncomment and fill in your 4 extra filenames inside images/.
+     * Any missing slots automatically fall back to built-in SVG_SWEETS.
+     */
+    const EXTRA_IMAGES = [
+      // 'images/41_Extra1.png',
+      // 'images/42_Extra2.png',
+      // 'images/43_Extra3.png',
+      // 'images/44_Extra4.png'
+    ];
 
-    // 8 Distinct Morandi Sweet / Wagashi SVG Illustrations (fallback if CUSTOM_IMAGES has fewer than 8)
+    /**
+     * LEVEL SELECTOR CARD COVER IMAGES:
+     * Fill in paths (e.g. 'images/level-entry.png') to replace the placeholder labels.
+     */
+    const LEVEL_CARD_IMAGES = {
+      entry: '',         // e.g. 'images/level-entry.png'
+      intermediate: '',  // e.g. 'images/level-intermediate.png'
+      higher: ''         // e.g. 'images/level-higher.png'
+    };
+
+    /**
+     * WIN / LOSE RESULT IMAGES:
+     * Set paths from your images/ folder (e.g. 'images/win.png' and 'images/lose.png').
+     * If left empty or if an image fails to load, the built-in SVG illustration is shown.
+     */
+    const RESULT_IMAGES = {
+      win: '',   // e.g. 'images/win.png'
+      lose: ''   // e.g. 'images/lose.png'
+    };
+
+    const LEVELS = {
+      entry:        { pairs: 8,  cols: 4, duration: 45 }, // 16 cards (4x4)
+      intermediate: { pairs: 10, cols: 5, duration: 60 }, // 20 cards (5x4)
+      higher:       { pairs: 12, cols: 6, duration: 75 }  // 24 cards (6x4)
+    };
+
+    // 8 Distinct Morandi Sweet / Wagashi SVG Illustrations (fallback)
     const SVG_SWEETS = [
       `<svg viewBox="0 0 100 100" class="w-full h-full">
         <ellipse cx="50" cy="76" rx="34" ry="8" fill="#E6DDD0"/>
@@ -668,19 +762,22 @@
     // State
     let audioCtx = null;
     let soundEnabled = true;
+    let currentLevelKey = 'entry';
     let flippedCards = [];
     let matchedCount = 0;
     let lockBoard = false;
     let timerInterval = null;
-    let timeLeft = GAME_DURATION;
+    let timeLeft = LEVELS.entry.duration;
     let customResultUploadUrl = null;
 
     // Elements
     const sceneShop = document.getElementById('scene-shop');
+    const sceneLevels = document.getElementById('scene-levels');
     const sceneGame = document.getElementById('scene-game');
     const sceneResult = document.getElementById('scene-result');
     const doorTrigger = document.getElementById('door-trigger');
     const doorbell = document.getElementById('doorbell');
+    const gameContainer = document.getElementById('game-container');
     const cardGrid = document.getElementById('card-grid');
     const timerValue = document.getElementById('timer-value');
     const timerPill = document.getElementById('timer-pill');
@@ -688,7 +785,25 @@
     const confettiLayer = document.getElementById('confetti-layer');
     const rewardUploadInput = document.getElementById('reward-upload-input');
 
-    // Web Audio Helper
+    // Load level card cover images if provided
+    Object.entries(LEVEL_CARD_IMAGES).forEach(([key, src]) => {
+      if (!src) return;
+      const img = document.getElementById(`level-img-${key}`);
+      if (!img) return;
+      img.onload = () => {
+        img.classList.remove('hidden');
+        const placeholder = img.nextElementSibling;
+        if (placeholder) placeholder.classList.add('hidden');
+      };
+      img.onerror = () => {
+        img.classList.add('hidden');
+        const placeholder = img.nextElementSibling;
+        if (placeholder) placeholder.classList.remove('hidden');
+      };
+      img.src = src;
+    });
+
+    // Web Audio API Helper
     function ensureAudio() {
       if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -751,17 +866,27 @@
     }
 
     function buildDeck() {
-      const useCustom = Array.isArray(CUSTOM_IMAGES) && CUSTOM_IMAGES.length >= 8;
-      const items = Array.from({ length: 8 }, (_, id) => ({
-        id,
-        type: useCustom ? 'image' : 'svg',
-        content: useCustom ? CUSTOM_IMAGES[id] : SVG_SWEETS[id]
-      }));
+      const cfg = LEVELS[currentLevelKey];
+      const allCustom = [...CUSTOM_IMAGES, ...EXTRA_IMAGES].filter(Boolean);
+      const items = Array.from({ length: cfg.pairs }, (_, id) => {
+        if (allCustom[id]) {
+          return { id, type: 'image', content: allCustom[id] };
+        }
+        return { id, type: 'svg', content: SVG_SWEETS[id % SVG_SWEETS.length] };
+      });
       return shuffle([...items, ...items]);
     }
 
     function renderBoard() {
+      const cfg = LEVELS[currentLevelKey];
       cardGrid.innerHTML = '';
+      cardGrid.style.gridTemplateColumns = `repeat(${cfg.cols}, minmax(0, 1fr))`;
+
+      gameContainer.classList.remove('max-w-[460px]', 'max-w-[560px]', 'max-w-[660px]');
+      gameContainer.classList.add(
+        cfg.cols === 4 ? 'max-w-[460px]' : cfg.cols === 5 ? 'max-w-[560px]' : 'max-w-[660px]'
+      );
+
       const deck = buildDeck();
       deck.forEach((item, index) => {
         const slot = document.createElement('div');
@@ -810,7 +935,7 @@
             flippedCards = [];
             lockBoard = false;
             matchedCount++;
-            if (matchedCount === 8) {
+            if (matchedCount === LEVELS[currentLevelKey].pairs) {
               stopTimer();
               setTimeout(() => showResult(true), 450);
             }
@@ -828,7 +953,7 @@
 
     function startTimer() {
       stopTimer();
-      timeLeft = GAME_DURATION;
+      timeLeft = LEVELS[currentLevelKey].duration;
       timerValue.textContent = timeLeft;
       timerPill.classList.remove('timer-urgent');
 
@@ -880,11 +1005,30 @@
     }
 
     function renderReward(isWin) {
+      resultIllustration.innerHTML = '';
       if (customResultUploadUrl) {
-        resultIllustration.innerHTML = `<img src="${customResultUploadUrl}" alt="Result" class="max-h-44 w-auto rounded-2xl object-contain" />`;
-      } else {
-        resultIllustration.innerHTML = isWin ? SVG_WIN_ILLUSTRATION : SVG_LOSE_ILLUSTRATION;
+        const img = document.createElement('img');
+        img.src = customResultUploadUrl;
+        img.alt = 'Custom result';
+        img.className = 'max-h-44 w-auto rounded-2xl object-contain';
+        resultIllustration.appendChild(img);
+        return;
       }
+
+      const presetPath = isWin ? RESULT_IMAGES.win : RESULT_IMAGES.lose;
+      if (presetPath) {
+        const img = document.createElement('img');
+        img.src = presetPath;
+        img.alt = isWin ? 'Win reward' : 'Lose dessert';
+        img.className = 'max-h-44 w-auto rounded-2xl object-contain';
+        img.onerror = () => {
+          resultIllustration.innerHTML = isWin ? SVG_WIN_ILLUSTRATION : SVG_LOSE_ILLUSTRATION;
+        };
+        resultIllustration.appendChild(img);
+        return;
+      }
+
+      resultIllustration.innerHTML = isWin ? SVG_WIN_ILLUSTRATION : SVG_LOSE_ILLUSTRATION;
     }
 
     function showResult(isWin) {
@@ -910,9 +1054,22 @@
 
       setTimeout(() => {
         sceneShop.classList.add('scene-hidden');
+        sceneLevels.classList.remove('scene-hidden');
+      }, 650);
+    });
+
+    document.querySelectorAll('.level-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLevelKey = btn.dataset.level;
+        sceneLevels.classList.add('scene-hidden');
         sceneGame.classList.remove('scene-hidden');
         startGame();
-      }, 650);
+      });
+    });
+
+    document.getElementById('btn-levels-back').addEventListener('click', () => {
+      sceneLevels.classList.add('scene-hidden');
+      sceneShop.classList.remove('scene-hidden');
     });
 
     document.getElementById('btn-home').addEventListener('click', () => {
